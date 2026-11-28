@@ -120,18 +120,18 @@ hl.bind(mod .. " + SHIFT + 5", hl.dsp.exec_cmd(scr .. "/screenshot_copy.sh"), d(
 hl.bind(mod .. " + SHIFT + CTRL + S", hl.dsp.exec_cmd(scr .. "/screenshot_save.sh"), d("Tools: Screenshot to file"))
 hl.bind(mod .. " + CTRL + SHIFT + 6", hl.dsp.exec_cmd(scr .. "/switch_refreshrate.sh"), d("System: Toggle 60 / 120 Hz"))
 hl.bind(mod .. " + CTRL + SHIFT + 7", hl.dsp.exec_cmd(scr .. "/speaker_toggle.sh"), d("System: Speakers / headphones"))
-hl.bind(mod .. " + CTRL + SHIFT + 0", hl.dsp.exec_cmd(scr .. "/screen_manager.sh"), d("System: Focus mode (blank side screens)"))
+hl.bind(
+	mod .. " + CTRL + SHIFT + 0",
+	hl.dsp.exec_cmd(scr .. "/screen_manager.sh"),
+	d("System: Focus mode (blank side screens)")
+)
 
 hl.bind(
 	mod .. " + SHIFT + R",
 	hl.dsp.exec_cmd("~/.local/bin/afk toggle; pkill -RTMIN+9 waybar"),
 	d("Tools: AFK lecture capture")
 )
-hl.bind(
-	mod .. " + CTRL + L",
-	hl.dsp.exec_cmd("~/.local/bin/login-bind type school"),
-	d("Tools: Type school login")
-)
+hl.bind(mod .. " + CTRL + L", hl.dsp.exec_cmd("~/.local/bin/login-bind type school"), d("Tools: Type school login"))
 hl.bind(
 	mod .. " + CTRL + SHIFT + I",
 	hl.dsp.exec_cmd("/home/filip/Programming/Bash/mullvad-location-switcher/mullvad-switch.sh next"),
@@ -145,11 +145,7 @@ hl.bind(
 -- + I -- the Mullvad relay switcher directly above -- and is require()d after
 -- this one, so it silently won.
 hl.bind(mod .. " + CTRL + I", hl.dsp.exec_cmd("hyprcaffeine toggle"), d("System: Caffeine, block suspend"))
-hl.bind(
-	mod .. " + CTRL + D",
-	hl.dsp.exec_cmd("hyprcaffeine monitor toggle"),
-	d("System: Caffeine, keep display on")
-)
+hl.bind(mod .. " + CTRL + D", hl.dsp.exec_cmd("hyprcaffeine monitor toggle"), d("System: Caffeine, keep display on"))
 hl.bind(
 	mod .. " + CTRL + SHIFT + D",
 	hl.dsp.exec_cmd("hyprcaffeine lid toggle"),
@@ -178,16 +174,8 @@ for _, p in ipairs(panels) do
 	)
 end
 
-hl.bind(
-	mod .. " + SHIFT + T",
-	hl.dsp.exec_cmd(qs .. " toggle focustime --anchor=center"),
-	d("Panels: Focus time")
-)
-hl.bind(
-	mod .. " + CTRL + SHIFT + G",
-	hl.dsp.exec_cmd(qs .. " toggle guide --anchor=center"),
-	d("Panels: This guide")
-)
+hl.bind(mod .. " + SHIFT + T", hl.dsp.exec_cmd(qs .. " toggle focustime --anchor=center"), d("Panels: Focus time"))
+hl.bind(mod .. " + CTRL + SHIFT + G", hl.dsp.exec_cmd(qs .. " toggle guide --anchor=center"), d("Panels: This guide"))
 hl.bind(mod .. " + CTRL + SPACE", hl.dsp.exec_cmd(scr .. "/qs_menu.sh"), d("Panels: Panel and theme menu"))
 
 -- ─────────────────────────── apps & URLs ─────────────────────────
@@ -198,14 +186,30 @@ hl.bind(mod .. " + SHIFT + N", hl.dsp.exec_cmd("swaync-client -t -sw"), d("Panel
 hl.bind(mod .. " + SHIFT + C", hl.dsp.exec_cmd("wl-color-picker clipboard --no-notify"), d("Tools: Colour picker"))
 hl.bind(mod .. " + SHIFT + E", hl.dsp.exec_cmd("bemoji -t"), d("Tools: Emoji picker"))
 
-hl.bind("CTRL + SHIFT + ALT + B", hl.dsp.exec_cmd(browser .. " --new-window https://www.bible.com/bible/111/MAT.1.NIV"), d("Links: Bible"))
-hl.bind("CTRL + SHIFT + ALT + E", hl.dsp.exec_cmd(browser .. " --new-window https://chat.openai.com/"), d("Links: ChatGPT"))
+hl.bind(
+	"CTRL + SHIFT + ALT + B",
+	hl.dsp.exec_cmd(browser .. " --new-window https://www.bible.com/bible/111/MAT.1.NIV"),
+	d("Links: Bible")
+)
+hl.bind(
+	"CTRL + SHIFT + ALT + E",
+	hl.dsp.exec_cmd(browser .. " --new-window https://chat.openai.com/"),
+	d("Links: ChatGPT")
+)
 hl.bind("CTRL + SHIFT + ALT + A", hl.dsp.exec_cmd(browser .. " --new-window https://claude.ai/"), d("Links: Claude"))
-hl.bind("CTRL + SHIFT + ALT + L", hl.dsp.exec_cmd(browser .. " --new-window https://linkedin.com/"), d("Links: LinkedIn"))
+hl.bind(
+	"CTRL + SHIFT + ALT + L",
+	hl.dsp.exec_cmd(browser .. " --new-window https://linkedin.com/"),
+	d("Links: LinkedIn")
+)
 
 -- ────────────────────── keyboard-driven pointer ──────────────────
 
-hl.bind(mod .. " + Y", hl.dsp.exec_cmd("wl-kbptr -o modes=floating,bisect -o mode_floating.source=detect"), d("Tools: Keyboard pointer (floating)"))
+hl.bind(
+	mod .. " + Y",
+	hl.dsp.exec_cmd("wl-kbptr -o modes=floating,bisect -o mode_floating.source=detect"),
+	d("Tools: Keyboard pointer (floating)")
+)
 hl.bind(mod .. " + T", hl.dsp.exec_cmd("wl-kbptr"), d("Tools: Keyboard pointer"))
 
 -- ─────────────────────── æøå + symbol helpers ────────────────────
@@ -259,12 +263,26 @@ for _, m in ipairs(media) do
 	hl.bind(m[1], hl.dsp.exec_cmd(osd .. m[2]), { locked = true, repeating = m[4], description = "Media: " .. m[3] })
 end
 
-hl.bind("code:232", hl.dsp.exec_cmd(bri .. "down"), { locked = true, repeating = true, description = "System: Brightness down" })
-hl.bind("code:233", hl.dsp.exec_cmd(bri .. "up"), { locked = true, repeating = true, description = "System: Brightness up" })
-hl.bind(mod .. " + code:232", hl.dsp.exec_cmd(bri .. "min"), { locked = true, description = "System: Brightness to minimum" })
-hl.bind(mod .. " + code:233", hl.dsp.exec_cmd(bri .. "max"), { locked = true, description = "System: Brightness to maximum" })
-hl.bind("code:237", hl.dsp.exec_cmd(bri .. "kbd-down"), { repeating = true, description = "System: Keyboard backlight down" })
-hl.bind("code:238", hl.dsp.exec_cmd(bri .. "kbd-up"), { repeating = true, description = "System: Keyboard backlight up" })
+-- { key, brightness.sh arg, description, repeating, locked }
+local brightness = {
+	{ "code:232", "down", "Brightness down", true, true },
+	{ "code:233", "up", "Brightness up", true, true },
+	{ mod .. " + ALT + U", "down", "Brightness down", true, true },
+	{ mod .. " + ALT + I", "up", "Brightness up", true, true },
+	{ mod .. " + code:232", "min", "Brightness to minimum", false, true },
+	{ mod .. " + code:233", "max", "Brightness to maximum", false, true },
+	{ "code:237", "kbd-down", "Keyboard backlight down", true, false },
+	{ "code:238", "kbd-up", "Keyboard backlight up", true, false },
+	{ mod .. " + ALT + B", "kbd-down", "Keyboard backlight down", true, false },
+	{ mod .. " + ALT + N", "kbd-up", "Keyboard backlight up", true, false },
+}
+for _, b in ipairs(brightness) do
+	hl.bind(
+		b[1],
+		hl.dsp.exec_cmd(bri .. b[2]),
+		{ repeating = b[4], locked = b[5], description = "System: " .. b[3] }
+	)
+end
 
 -- ───────────────────── workspaces & focus ────────────────────────
 -- Laid out like niri: the column tape scrolls sideways, workspaces stack
@@ -274,7 +292,11 @@ for i = 1, 10 do
 	local key = i % 10 -- 10 maps to key 0
 	hl.bind(mod .. " + " .. key, hl.dsp.focus({ workspace = i }), d("Workspaces: Switch to workspace"))
 	if i ~= 5 then -- SUPER + SHIFT + 5 is the screenshot
-		hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }), d("Workspaces: Move window to workspace"))
+		hl.bind(
+			mod .. " + SHIFT + " .. key,
+			hl.dsp.window.move({ workspace = i }),
+			d("Workspaces: Move window to workspace")
+		)
 	end
 end
 
@@ -289,7 +311,11 @@ hl.bind(mod .. " + SHIFT + A", hl.dsp.layout("swapcol l"), d("Columns: Move colu
 hl.bind(mod .. " + SHIFT + D", hl.dsp.layout("swapcol r"), d("Columns: Move column right"))
 
 -- Column sizing and shaping.
-hl.bind(mod .. " + minus", hl.dsp.layout("colresize -0.1"), { repeating = true, description = "Columns: Narrow column" })
+hl.bind(
+	mod .. " + minus",
+	hl.dsp.layout("colresize -0.1"),
+	{ repeating = true, description = "Columns: Narrow column" }
+)
 hl.bind(mod .. " + equal", hl.dsp.layout("colresize +0.1"), { repeating = true, description = "Columns: Widen column" })
 hl.bind(mod .. " + Z", hl.dsp.layout("colresize +conf"), d("Columns: Cycle column width"))
 hl.bind(mod .. " + SHIFT + F", hl.dsp.layout("colresize 1.0"), d("Columns: Maximize column (Z to go back)"))
