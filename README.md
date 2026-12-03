@@ -22,10 +22,12 @@ arch-dotfiles/
 │   │   ├── alacritty/  ghostty/  zathura/  pacseek/
 │   │   └── fastfetch/  neofetch/  wireplumber/
 │   │
+│   ├── dot-librewolf/     # ~/.librewolf/ (librewolf.overrides.cfg, all profiles)
 │   ├── dot-local/         # ~/.local/ (wireplumber scripts)
 │   ├── dot-tmux.conf      # ~/.tmux.conf
 │   └── dot-zshrc          # ~/.zshrc
 │
+├── system/etc/            # root-owned /etc files (swap tuning), copied not stowed
 ├── desktopentries/        # .desktop files (see desktopentries.md)
 ├── pkglist.txt            # official-repo packages (pacman)
 ├── aurlist.txt            # AUR packages (paru)
@@ -86,6 +88,18 @@ with `--dotfiles`: `dot-zshrc` -> `~/.zshrc`, `dot-config/` -> `~/.config/`.
    need `quickshell/calendar/.env` (gitignored; copy `.env.example`):
    `WEATHER_LAT`/`WEATHER_LON` for the Open-Meteo forecast, and optionally
    `CALENDAR_ICS_URLS`, e.g. Google Calendar's "Secret address in iCal format".
+
+7. Optional, for RAM-tight machines (archflipper, 16 GB): swap tuning that
+   keeps program code in RAM and sends idle memory to zswap instead. These are
+   read at boot by systemd, so they are copied rather than symlinked into
+   `/etc`. The commands also apply them right away:
+
+   ```bash
+   cd arch-dotfiles/system
+   sudo install -Dm644 etc/sysctl.d/99-swap.conf /etc/sysctl.d/99-swap.conf
+   sudo install -Dm644 etc/tmpfiles.d/zswap.conf /etc/tmpfiles.d/zswap.conf
+   sudo sysctl --system >/dev/null && sudo systemd-tmpfiles --create /etc/tmpfiles.d/zswap.conf
+   ```
 
 ## Packages
 
