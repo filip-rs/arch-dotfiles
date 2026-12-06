@@ -326,7 +326,7 @@ Item {
                             text: window.isActive ? "󰅶" : "󰛊"
                             color: window.stateColor
                             font.pixelSize: window.s(26)
-                            font.family: "JetBrainsMono NF"
+                            font.family: Fonts.text
 
                             // Breathes only while a timer is counting: an
                             // infinite hold has nothing to count toward.
@@ -352,7 +352,7 @@ Item {
                             text: window.stateLabel
                             color: window.stateColor
                             font.pixelSize: window.s(28)
-                            font.family: "JetBrainsMono NF"
+                            font.family: Fonts.text
                             font.bold: true
                         }
 
@@ -363,7 +363,7 @@ Item {
                             text: "󰛤"
                             color: window.stateColor
                             font.pixelSize: window.s(22)
-                            font.family: "JetBrainsMono NF"
+                            font.family: Fonts.text
                         }
                     }
 
@@ -372,7 +372,7 @@ Item {
                         text: window.stateDetail
                         color: window.subtext0
                         font.pixelSize: window.s(13)
-                        font.family: "JetBrainsMono NF"
+                        font.family: Fonts.text
                         elide: Text.ElideRight
                     }
 
@@ -412,14 +412,14 @@ Item {
                                         text: holdChip.modelData.icon
                                         color: holdChip.modelData.c
                                         font.pixelSize: window.s(11)
-                                        font.family: "JetBrainsMono NF"
+                                        font.family: Fonts.text
                                     }
 
                                     Text {
                                         text: holdChip.modelData.label
                                         color: holdChip.modelData.c
                                         font.pixelSize: window.s(10)
-                                        font.family: "JetBrainsMono NF"
+                                        font.family: Fonts.text
                                     }
                                 }
                             }
@@ -433,7 +433,7 @@ Item {
                 text: "BLOCK SUSPEND"
                 color: window.overlay0
                 font.pixelSize: window.s(11)
-                font.family: "JetBrainsMono NF"
+                font.family: Fonts.text
                 font.bold: true
             }
 
@@ -468,7 +468,7 @@ Item {
                             text: presetBtn.modelData.label
                             color: presetBtn.current ? window.stateColor : window.text
                             font.pixelSize: window.s(14)
-                            font.family: "JetBrainsMono NF"
+                            font.family: Fonts.text
                             font.bold: presetBtn.current
                         }
 
@@ -500,14 +500,14 @@ Item {
                             text: "󰛤"
                             color: window.isInfinite ? window.peach : window.text
                             font.pixelSize: window.s(15)
-                            font.family: "JetBrainsMono NF"
+                            font.family: Fonts.text
                         }
 
                         Text {
                             text: "Infinite"
                             color: window.isInfinite ? window.peach : window.text
                             font.pixelSize: window.s(14)
-                            font.family: "JetBrainsMono NF"
+                            font.family: Fonts.text
                             font.bold: window.isInfinite
                         }
                     }
@@ -536,7 +536,7 @@ Item {
                         text: "Custom…"
                         color: window.customOpen ? window.blue : window.text
                         font.pixelSize: window.s(14)
-                        font.family: "JetBrainsMono NF"
+                        font.family: Fonts.text
                     }
 
                     MouseArea {
@@ -573,7 +573,7 @@ Item {
                         text: "󰔛"
                         color: window.overlay1
                         font.pixelSize: window.s(15)
-                        font.family: "JetBrainsMono NF"
+                        font.family: Fonts.text
                     }
 
                     TextInput {
@@ -581,7 +581,7 @@ Item {
                         Layout.fillWidth: true
                         color: window.text
                         font.pixelSize: window.s(14)
-                        font.family: "JetBrainsMono NF"
+                        font.family: Fonts.text
                         verticalAlignment: TextInput.AlignVCenter
                         clip: true
 
@@ -610,7 +610,7 @@ Item {
                 text: "ALSO BLOCK"
                 color: window.overlay0
                 font.pixelSize: window.s(11)
-                font.family: "JetBrainsMono NF"
+                font.family: Fonts.text
                 font.bold: true
             }
 
@@ -658,7 +658,7 @@ Item {
                             text: toggleRow.modelData.icon
                             color: toggleRow.on ? toggleRow.tint : window.overlay1
                             font.pixelSize: window.s(18)
-                            font.family: "JetBrainsMono NF"
+                            font.family: Fonts.text
 
                             Behavior on color { ColorAnimation { duration: 160 } }
                         }
@@ -671,7 +671,7 @@ Item {
                                 text: toggleRow.modelData.title
                                 color: window.text
                                 font.pixelSize: window.s(14)
-                                font.family: "JetBrainsMono NF"
+                                font.family: Fonts.text
                                 font.bold: toggleRow.on
                             }
 
@@ -680,7 +680,7 @@ Item {
                                 text: toggleRow.modelData.sub
                                 color: window.overlay1
                                 font.pixelSize: window.s(11)
-                                font.family: "JetBrainsMono NF"
+                                font.family: Fonts.text
                                 elide: Text.ElideRight
                             }
                         }
@@ -746,7 +746,7 @@ Item {
                         text: "Stop timer"
                         color: window.text
                         font.pixelSize: window.s(14)
-                        font.family: "JetBrainsMono NF"
+                        font.family: Fonts.text
                         font.bold: true
                     }
 
@@ -777,14 +777,14 @@ Item {
                             text: "󰤆"
                             color: window.crust
                             font.pixelSize: window.s(15)
-                            font.family: "JetBrainsMono NF"
+                            font.family: Fonts.text
                         }
 
                         Text {
                             text: "Release everything"
                             color: window.crust
                             font.pixelSize: window.s(14)
-                            font.family: "JetBrainsMono NF"
+                            font.family: Fonts.text
                             font.bold: true
                         }
                     }

@@ -612,7 +612,7 @@ Item {
                 anchors.centerIn: parent
                 anchors.verticalCenterOffset: window.s(-100)
                 text: window.viewIcon
-                font.family: "Iosevka Nerd Font"
+                font.family: Fonts.icon
                 font.pixelSize: window.s(800)
                 color: window.activeWeatherHex
                 opacity: (0.03 + (0.01 * Math.sin(window.globalOrbitAngle * 4))) * window.introAmbient * window.weatherContentOpacity
@@ -736,7 +736,7 @@ Item {
                         spacing: window.s(2)
                         Text {
                             text: Qt.formatTime(window.currentTime, "HH:mm")
-                            font.family: "JetBrains Mono"
+                            font.family: Fonts.text
                             font.weight: Font.Black
                             font.pixelSize: window.s(84)
                             color: window.text
@@ -744,7 +744,7 @@ Item {
                         }
                         Text {
                             text: Qt.formatTime(window.currentTime, ":ss")
-                            font.family: "JetBrains Mono"
+                            font.family: Fonts.text
                             font.weight: Font.Bold
                             font.pixelSize: window.s(32)
                             color: window.textAccent
@@ -759,7 +759,7 @@ Item {
                     Text {
                         Layout.alignment: Qt.AlignHCenter
                         text: Qt.formatDateTime(window.currentTime, "dddd, MMMM dd")
-                        font.family: "JetBrains Mono"
+                        font.family: Fonts.text
                         font.weight: Font.Bold
                         font.pixelSize: window.s(16)
                         color: window.subtext0
@@ -818,14 +818,14 @@ Item {
                                     Text {
                                         Layout.alignment: Qt.AlignHCenter
                                         text: modelData.time
-                                        font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: window.s(12)
+                                        font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: window.s(12)
                                         color: isHighlighted ? window.base : (hrMa.containsMouse ? window.text : window.overlay1)
                                     }
 
                                     Text {
                                         Layout.alignment: Qt.AlignHCenter
                                         text: modelData.icon || ""
-                                        font.family: "Iosevka Nerd Font"; font.pixelSize: window.s(18)
+                                        font.family: Fonts.icon; font.pixelSize: window.s(18)
                                         color: isHighlighted ? window.base : (modelData.hex || window.text)
                                         transform: Translate { y: hrMa.containsMouse ? window.s(-3) : 0 }
                                     }
@@ -833,7 +833,7 @@ Item {
                                     Text {
                                         Layout.alignment: Qt.AlignHCenter
                                         text: modelData.temp !== null ? Math.round(modelData.temp) + "°" : "--"
-                                        font.family: "JetBrains Mono"; font.weight: Font.Black; font.pixelSize: window.s(14)
+                                        font.family: Fonts.text; font.weight: Font.Black; font.pixelSize: window.s(14)
                                         color: isHighlighted ? window.base : window.text
                                     }
                                 }
@@ -878,14 +878,14 @@ Item {
                         Rectangle {
                             width: window.s(32); height: window.s(32); radius: window.s(16)
                             color: prevMa.containsMouse ? window.surface1 : "transparent"
-                            Text { anchors.centerIn: parent; text: "\uF104"; font.family: "Iosevka Nerd Font"; color: window.text; font.pixelSize: window.s(16) }
+                            Text { anchors.centerIn: parent; text: "\uF104"; font.family: Fonts.icon; color: window.text; font.pixelSize: window.s(16) }
                             MouseArea { id: prevMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: window.setMonthOffset(window.targetMonthOffset - 1) }
                         }
 
                         Text {
                             Layout.fillWidth: true
                             text: window.targetMonthName.toUpperCase()
-                            font.family: "JetBrains Mono"
+                            font.family: Fonts.text
                             font.weight: Font.Black
                             font.pixelSize: window.s(16)
                             color: window.text
@@ -898,7 +898,7 @@ Item {
                         Rectangle {
                             width: window.s(32); height: window.s(32); radius: window.s(16)
                             color: nextMa.containsMouse ? window.surface1 : "transparent"
-                            Text { anchors.centerIn: parent; text: "\uF105"; font.family: "Iosevka Nerd Font"; color: window.text; font.pixelSize: window.s(16) }
+                            Text { anchors.centerIn: parent; text: "\uF105"; font.family: Fonts.icon; color: window.text; font.pixelSize: window.s(16) }
                             MouseArea { id: nextMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: window.setMonthOffset(window.targetMonthOffset + 1) }
                         }
 
@@ -910,7 +910,7 @@ Item {
                             color: homeMa.containsMouse ? window.surface1 : "transparent"
                             opacity: active ? 1.0 : 0.0
                             Behavior on opacity { NumberAnimation { duration: 200 } }
-                            Text { anchors.centerIn: parent; text: "\u{F00ED}"; font.family: "Iosevka Nerd Font"; color: window.text; font.pixelSize: window.s(16) }
+                            Text { anchors.centerIn: parent; text: "\u{F00ED}"; font.family: Fonts.icon; color: window.text; font.pixelSize: window.s(16) }
                             MouseArea {
                                 id: homeMa; anchors.fill: parent
                                 enabled: parent.active; hoverEnabled: parent.active
@@ -927,7 +927,7 @@ Item {
                             Text {
                                 Layout.fillWidth: true
                                 text: modelData
-                                font.family: "JetBrains Mono"
+                                font.family: Fonts.text
                                 font.weight: Font.Black
                                 font.pixelSize: window.s(14)
                                 color: window.overlay0
@@ -980,7 +980,7 @@ Item {
                                     anchors.verticalCenter: parent.verticalCenter
                                     anchors.verticalCenterOffset: dayCell.hasExtras ? -parent.height * 0.14 : 0
                                     text: model.dayNum
-                                    font.family: "JetBrains Mono"
+                                    font.family: Fonts.text
                                     font.weight: (dayCell.today || dayCell.selected) ? Font.Black : Font.Bold
                                     font.pixelSize: window.s(14)
                                     color: dayCell.today ? window.base : (dayCell.inMonth ? window.text : window.surface2)
@@ -999,7 +999,7 @@ Item {
                                         visible: !!dayCell.fc
                                         anchors.verticalCenter: parent.verticalCenter
                                         text: dayCell.fc ? dayCell.fc.icon : ""
-                                        font.family: "Iosevka Nerd Font"
+                                        font.family: Fonts.icon
                                         font.pixelSize: window.s(10)
                                         color: dayCell.today ? window.base : (dayCell.fc ? dayCell.fc.hex : window.text)
                                     }
@@ -1062,7 +1062,7 @@ Item {
                             }
 
                             Text {
-                                anchors.centerIn: parent; text: "\uF053"; font.family: "Iosevka Nerd Font"; font.pixelSize: window.s(18)
+                                anchors.centerIn: parent; text: "\uF053"; font.family: Fonts.icon; font.pixelSize: window.s(18)
                                 color: parent.containsMouse ? window.textAccent : window.overlay1
                                 transform: Translate { x: wPrevMa.containsMouse ? window.s(-5) : wPrevMa.pulseOffset }
                             }
@@ -1075,7 +1075,7 @@ Item {
                                 Layout.fillWidth: true
                                 horizontalAlignment: Text.AlignHCenter
                                 text: window.selectedDate !== "" ? window.dayTitle(window.selectedDate) : ""
-                                font.family: "JetBrains Mono"
+                                font.family: Fonts.text
                                 font.weight: Font.Black
                                 font.pixelSize: window.s(16)
                                 color: window.text
@@ -1084,7 +1084,7 @@ Item {
                                 Layout.fillWidth: true
                                 horizontalAlignment: Text.AlignHCenter
                                 text: window.selectedDate !== "" ? Qt.formatDate(window.parseKey(window.selectedDate), "d MMMM").toUpperCase() : ""
-                                font.family: "JetBrains Mono"
+                                font.family: Fonts.text
                                 font.weight: Font.Bold
                                 font.pixelSize: window.s(11)
                                 color: window.overlay1
@@ -1104,7 +1104,7 @@ Item {
                             }
 
                             Text {
-                                anchors.centerIn: parent; text: "\uF054"; font.family: "Iosevka Nerd Font"; font.pixelSize: window.s(18)
+                                anchors.centerIn: parent; text: "\uF054"; font.family: Fonts.icon; font.pixelSize: window.s(18)
                                 color: parent.containsMouse ? window.textAccent : window.overlay1
                                 transform: Translate { x: wNextMa.containsMouse ? window.s(5) : wNextMa.pulseOffset }
                             }
@@ -1120,7 +1120,7 @@ Item {
                         Text {
                             Layout.alignment: Qt.AlignHCenter
                             text: window.selHasWeather ? Math.round(window.displayedTemp) + "°" : "--°"
-                            font.family: "JetBrains Mono"
+                            font.family: Fonts.text
                             font.weight: Font.Black
                             font.pixelSize: window.s(84)
                             color: window.tempGlowColor
@@ -1137,7 +1137,7 @@ Item {
                             horizontalAlignment: Text.AlignHCenter
                             wrapMode: Text.WordWrap
                             text: window.viewDesc
-                            font.family: "JetBrains Mono"
+                            font.family: Fonts.text
                             font.weight: Font.Bold
                             font.pixelSize: window.s(16)
                             color: window.textAccent
@@ -1155,7 +1155,7 @@ Item {
                                 ? "H " + Math.round(window.viewDay.max) + "°   L " + Math.round(window.viewDay.min) + "°"
                                   + (window.viewNow && window.viewNow.feels !== null ? "   Feels " + Math.round(window.viewNow.feels) + "°" : "")
                                 : ""
-                            font.family: "JetBrains Mono"
+                            font.family: Fonts.text
                             font.weight: Font.Bold
                             font.pixelSize: window.s(13)
                             color: window.subtext0
@@ -1270,7 +1270,7 @@ Item {
                                     Text {
                                         anchors.centerIn: parent
                                         text: gaugeWrapper.gaugeVal
-                                        font.family: "JetBrains Mono"
+                                        font.family: Fonts.text
                                         font.weight: Font.Black
                                         font.pixelSize: window.s(14)
                                         color: window.text
@@ -1284,14 +1284,14 @@ Item {
 
                                     Text {
                                         text: gaugeWrapper.gaugeIcon
-                                        font.family: "Iosevka Nerd Font"
+                                        font.family: Fonts.icon
                                         font.pixelSize: window.s(14)
                                         color: gaugeMa.containsMouse ? window.textAccent : window.overlay0
                                         Behavior on color { ColorAnimation { duration: 200 } }
                                     }
                                     Text {
                                         text: gaugeWrapper.gaugeLbl
-                                        font.family: "JetBrains Mono"
+                                        font.family: Fonts.text
                                         font.weight: Font.Bold
                                         font.pixelSize: window.s(12)
                                         color: window.overlay0
@@ -1310,7 +1310,7 @@ Item {
                         text: window.weatherData && window.weatherData.updated
                             ? "Open-Meteo · updated " + Qt.formatTime(new Date(window.weatherData.updated * 1000), "HH:mm")
                             : ""
-                        font.family: "JetBrains Mono"
+                        font.family: Fonts.text
                         font.pixelSize: window.s(10)
                         color: window.overlay0
                         opacity: 0.8
@@ -1359,7 +1359,7 @@ Item {
 
                         Rectangle {
                             width: window.s(40); height: window.s(40); radius: window.s(20); color: window.surface0
-                            Text { anchors.centerIn: parent; text: "\uF073"; font.family: "Iosevka Nerd Font"; font.pixelSize: window.s(18); color: window.textAccent }
+                            Text { anchors.centerIn: parent; text: "\uF073"; font.family: Fonts.icon; font.pixelSize: window.s(18); color: window.textAccent }
                         }
 
                         ColumnLayout {
@@ -1367,7 +1367,7 @@ Item {
                             Layout.maximumWidth: window.s(520)
                             Text {
                                 text: window.viewDate !== "" ? Qt.formatDate(window.parseKey(window.viewDate), "dddd, d MMMM") : ""
-                                font.family: "JetBrains Mono"
+                                font.family: Fonts.text
                                 font.weight: Font.Bold
                                 font.pixelSize: window.s(16)
                                 color: window.text
@@ -1377,7 +1377,7 @@ Item {
                                 text: window.eventsSummary
                                 elide: Text.ElideRight
                                 visible: text !== ""
-                                font.family: "JetBrains Mono"
+                                font.family: Fonts.text
                                 font.pixelSize: window.s(12)
                                 color: window.overlay0
                             }
@@ -1405,7 +1405,7 @@ Item {
                                     horizontalAlignment: Text.AlignHCenter
                                     text: modelData.title
                                     elide: Text.ElideRight
-                                    font.family: "JetBrains Mono"
+                                    font.family: Fonts.text
                                     font.weight: Font.Bold
                                     font.pixelSize: window.s(12)
                                     color: window.text
@@ -1419,7 +1419,7 @@ Item {
                         Text {
                             visible: window.viewAllDay.length > 3
                             text: "+" + (window.viewAllDay.length - 3)
-                            font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: window.s(12)
+                            font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: window.s(12)
                             color: window.overlay1
                         }
 
@@ -1428,11 +1428,11 @@ Item {
                             visible: !!window.viewDay
                             spacing: window.s(6)
                             Layout.leftMargin: window.s(10)
-                            Text { text: "\uE34C"; font.family: "Iosevka Nerd Font"; font.pixelSize: window.s(16); color: window.peach }
-                            Text { text: window.viewDay ? window.viewDay.sunrise : ""; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: window.s(13); color: window.subtext0 }
+                            Text { text: "\uE34C"; font.family: Fonts.icon; font.pixelSize: window.s(16); color: window.peach }
+                            Text { text: window.viewDay ? window.viewDay.sunrise : ""; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: window.s(13); color: window.subtext0 }
                             Item { width: window.s(6) }
-                            Text { text: "\uE34D"; font.family: "Iosevka Nerd Font"; font.pixelSize: window.s(16); color: window.mauve }
-                            Text { text: window.viewDay ? window.viewDay.sunset : ""; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: window.s(13); color: window.subtext0 }
+                            Text { text: "\uE34D"; font.family: Fonts.icon; font.pixelSize: window.s(16); color: window.mauve }
+                            Text { text: window.viewDay ? window.viewDay.sunset : ""; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: window.s(13); color: window.subtext0 }
                         }
                     }
 
@@ -1510,7 +1510,7 @@ Item {
                                 x: timeline.xAt(index * 180) - width / 2
                                 y: timeline.height - timeline.labelH + window.s(2)
                                 text: window.pad2(index * 3) + ":00"
-                                font.family: "JetBrains Mono"
+                                font.family: Fonts.text
                                 font.weight: Font.Bold
                                 font.pixelSize: window.s(10)
                                 color: window.overlay0
@@ -1523,7 +1523,7 @@ Item {
                             x: timeline.pad + window.s(6)
                             y: (2 * timeline.laneH + timeline.laneGap - height) / 2
                             text: window.viewAllDay.length > 0 ? "No timed events" : "Nothing scheduled"
-                            font.family: "JetBrains Mono"
+                            font.family: Fonts.text
                             font.italic: true
                             font.pixelSize: window.s(12)
                             color: window.overlay0
@@ -1552,7 +1552,7 @@ Item {
                                     visible: parent.width > window.s(28)
                                     text: modelData.ev.title
                                     elide: Text.ElideRight
-                                    font.family: "JetBrains Mono"
+                                    font.family: Fonts.text
                                     font.weight: Font.Bold
                                     font.pixelSize: window.s(11)
                                     color: window.text
@@ -1643,7 +1643,7 @@ Item {
                                 x: timeline.xAt(index * 180) - width / 2
                                 y: timeline.chartTop + (h && h.temp !== null ? timeline.chartYAt(h.temp) : 0) - height - window.s(3)
                                 text: h && h.temp !== null ? Math.round(h.temp) + "°" : ""
-                                font.family: "JetBrains Mono"
+                                font.family: Fonts.text
                                 font.weight: Font.Bold
                                 font.pixelSize: window.s(11)
                                 color: window.subtext0
@@ -1656,7 +1656,7 @@ Item {
                             y: timeline.chartTop + (timeline.chartH - height) / 2
                             text: !window.weatherData ? "Loading weather..."
                                 : (window.weatherData.error ? window.weatherData.error : "No hourly forecast this far ahead")
-                            font.family: "JetBrains Mono"
+                            font.family: Fonts.text
                             font.italic: true
                             font.pixelSize: window.s(13)
                             color: window.overlay0
@@ -1743,7 +1743,7 @@ Item {
                                         if (tip.h) return tip.h.time + "   " + tip.h.desc + "   " + Math.round(tip.h.temp) + "°";
                                         return "";
                                     }
-                                    font.family: "JetBrains Mono"
+                                    font.family: Fonts.text
                                     font.weight: Font.Bold
                                     font.pixelSize: window.s(12)
                                     color: window.text
@@ -1770,7 +1770,7 @@ Item {
                                         }
                                         return "";
                                     }
-                                    font.family: "JetBrains Mono"
+                                    font.family: Fonts.text
                                     font.pixelSize: window.s(11)
                                     color: window.subtext0
                                 }

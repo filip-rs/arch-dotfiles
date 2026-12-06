@@ -176,6 +176,7 @@ ttf-dejavu
 ttf-jetbrains-mono-nerd
 ttf-meslo-nerd
 ttf-meslo-nerd-font-powerlevel10k
+ttf-nerd-fonts-symbols
 ttf-roboto-mono-nerd
 
 # Development

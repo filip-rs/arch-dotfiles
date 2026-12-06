@@ -307,12 +307,12 @@ Item {
                         anchors.centerIn: parent
                         Text { 
                             text: window.upHours.toString().padStart(2, '0')
-                            font.pixelSize: window.s(18); font.family: "JetBrains Mono"; font.weight: Font.Black
+                            font.pixelSize: window.s(18); font.family: Fonts.text; font.weight: Font.Black
                             color: window.ambientPrimary
                             anchors.horizontalCenter: parent.horizontalCenter 
                         }
                         Text { 
-                            text: "HR"; font.pixelSize: window.s(8); font.family: "JetBrains Mono"; font.weight: Font.Bold
+                            text: "HR"; font.pixelSize: window.s(8); font.family: Fonts.text; font.weight: Font.Bold
                             color: window.subtext0; anchors.horizontalCenter: parent.horizontalCenter 
                         }
                     }
@@ -322,7 +322,7 @@ Item {
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
                     text: ":"
-                    font.pixelSize: window.s(22); font.family: "JetBrains Mono"; font.weight: Font.Black
+                    font.pixelSize: window.s(22); font.family: Fonts.text; font.weight: Font.Black
                     color: window.ambientPrimary
                     
                     opacity: uptimePulse
@@ -344,12 +344,12 @@ Item {
                         anchors.centerIn: parent
                         Text { 
                             text: window.upMins.toString().padStart(2, '0')
-                            font.pixelSize: window.s(18); font.family: "JetBrains Mono"; font.weight: Font.Black
+                            font.pixelSize: window.s(18); font.family: Fonts.text; font.weight: Font.Black
                             color: window.ambientSecondary
                             anchors.horizontalCenter: parent.horizontalCenter 
                         }
                         Text { 
-                            text: "MIN"; font.pixelSize: window.s(8); font.family: "JetBrains Mono"; font.weight: Font.Bold
+                            text: "MIN"; font.pixelSize: window.s(8); font.family: Fonts.text; font.weight: Font.Bold
                             color: window.subtext0; anchors.horizontalCenter: parent.horizontalCenter 
                         }
                     }
@@ -384,7 +384,7 @@ Item {
                     Text {
                         id: usernameText
                         text: window.currentUserName
-                        font.family: "JetBrains Mono"
+                        font.family: Fonts.text
                         font.weight: Font.Bold
                         font.pixelSize: window.s(14)
                         color: window.text
@@ -394,7 +394,7 @@ Item {
                     }
 
                     Text {
-                        font.family: "Iosevka Nerd Font"; font.pixelSize: window.s(18)
+                        font.family: Fonts.icon; font.pixelSize: window.s(18)
                         color: logoutMa.containsMouse ? window.red : window.overlay0
                         text: "󰍃"
                         anchors.verticalCenter: parent.verticalCenter
@@ -465,10 +465,10 @@ Item {
                         anchors.centerIn: parent; spacing: 0
                         RowLayout {
                             Layout.alignment: Qt.AlignHCenter; spacing: window.s(4)
-                            Text { font.family: "Iosevka Nerd Font"; font.pixelSize: window.s(18); color: window.blue; text: "" }
-                            Text { font.family: "JetBrains Mono"; font.weight: Font.Black; font.pixelSize: window.s(28); color: window.text; text: Math.round(cpuOrb.animVal) + "%" }
+                            Text { font.family: Fonts.icon; font.pixelSize: window.s(18); color: window.blue; text: "" }
+                            Text { font.family: Fonts.text; font.weight: Font.Black; font.pixelSize: window.s(28); color: window.text; text: Math.round(cpuOrb.animVal) + "%" }
                         }
-                        Text { Layout.alignment: Qt.AlignHCenter; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: window.s(12); color: window.subtext0; text: "CPU LOAD" }
+                        Text { Layout.alignment: Qt.AlignHCenter; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: window.s(12); color: window.subtext0; text: "CPU LOAD" }
                     }
                     MouseArea { id: cpuMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor }
                 }
@@ -510,10 +510,10 @@ Item {
                         anchors.centerIn: parent; spacing: 0
                         RowLayout {
                             Layout.alignment: Qt.AlignHCenter; spacing: window.s(4)
-                            Text { font.family: "Iosevka Nerd Font"; font.pixelSize: window.s(18); color: window.mauve; text: "󰍛" }
-                            Text { font.family: "JetBrains Mono"; font.weight: Font.Black; font.pixelSize: window.s(28); color: window.text; text: Math.round(ramOrb.animVal) + "%" }
+                            Text { font.family: Fonts.icon; font.pixelSize: window.s(18); color: window.mauve; text: "󰍛" }
+                            Text { font.family: Fonts.text; font.weight: Font.Black; font.pixelSize: window.s(28); color: window.text; text: Math.round(ramOrb.animVal) + "%" }
                         }
-                        Text { Layout.alignment: Qt.AlignHCenter; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: window.s(12); color: window.subtext0; text: "MEMORY" }
+                        Text { Layout.alignment: Qt.AlignHCenter; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: window.s(12); color: window.subtext0; text: "MEMORY" }
                     }
                     MouseArea { id: ramMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor }
                 }
@@ -555,10 +555,10 @@ Item {
                         anchors.centerIn: parent; spacing: 0
                         RowLayout {
                             Layout.alignment: Qt.AlignHCenter; spacing: window.s(4)
-                            Text { font.family: "Iosevka Nerd Font"; font.pixelSize: window.s(18); color: window.peach; text: "󰋊" }
-                            Text { font.family: "JetBrains Mono"; font.weight: Font.Black; font.pixelSize: window.s(28); color: window.text; text: Math.round(diskOrb.animVal) + "%" }
+                            Text { font.family: Fonts.icon; font.pixelSize: window.s(18); color: window.peach; text: "󰋊" }
+                            Text { font.family: Fonts.text; font.weight: Font.Black; font.pixelSize: window.s(28); color: window.text; text: Math.round(diskOrb.animVal) + "%" }
                         }
-                        Text { Layout.alignment: Qt.AlignHCenter; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: window.s(12); color: window.subtext0; text: "STORAGE" }
+                        Text { Layout.alignment: Qt.AlignHCenter; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: window.s(12); color: window.subtext0; text: "STORAGE" }
                     }
                     MouseArea { id: diskMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor }
                 }
@@ -600,10 +600,10 @@ Item {
                         anchors.centerIn: parent; spacing: 0
                         RowLayout {
                             Layout.alignment: Qt.AlignHCenter; spacing: window.s(4)
-                            Text { font.family: "Iosevka Nerd Font"; font.pixelSize: window.s(18); color: window.red; text: "" }
-                            Text { font.family: "JetBrains Mono"; font.weight: Font.Black; font.pixelSize: window.s(28); color: window.text; text: Math.round(tempOrb.animVal) + "°" }
+                            Text { font.family: Fonts.icon; font.pixelSize: window.s(18); color: window.red; text: "" }
+                            Text { font.family: Fonts.text; font.weight: Font.Black; font.pixelSize: window.s(28); color: window.text; text: Math.round(tempOrb.animVal) + "°" }
                         }
-                        Text { Layout.alignment: Qt.AlignHCenter; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: window.s(12); color: window.subtext0; text: "SYSTEM TEMP" }
+                        Text { Layout.alignment: Qt.AlignHCenter; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: window.s(12); color: window.subtext0; text: "SYSTEM TEMP" }
                     }
                     MouseArea { id: tempMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor }
                 }
@@ -648,7 +648,7 @@ Item {
                                 Text {
                                     anchors.centerIn: parent
                                     text: window.sysBrightness > 66 ? "󰃠" : (window.sysBrightness > 33 ? "󰃟" : "󰃞")
-                                    font.family: "Iosevka Nerd Font"
+                                    font.family: Fonts.icon
                                     font.pixelSize: window.s(22)
                                     color: window.blue
                                     Behavior on color { ColorAnimation { duration: 200 } }
@@ -730,7 +730,7 @@ Item {
                                 Text {
                                     anchors.centerIn: parent
                                     text: window.sysMuted || window.sysVolume === 0 ? "󰖁" : (window.sysVolume > 50 ? "󰕾" : "󰖀")
-                                    font.family: "Iosevka Nerd Font"
+                                    font.family: Fonts.icon
                                     font.pixelSize: window.s(22)
                                     color: window.sysMuted ? window.overlay0 : window.profileStart
                                     Behavior on color { ColorAnimation { duration: 200 } }
@@ -907,7 +907,7 @@ Item {
 
                             Text { 
                                 anchors.centerIn: parent
-                                font.family: "Iosevka Nerd Font"
+                                font.family: Fonts.icon
                                 font.pixelSize: window.s(24)
                                 color: actionMa.containsMouse ? window.text : window.subtext0
                                 text: icon
@@ -922,7 +922,7 @@ Item {
                                 Text { 
                                     anchors.horizontalCenter: parent.horizontalCenter
                                     y: (actionCapsule.height / 2) - (height / 2) - (actionCapsule.height - parent.height)
-                                    font.family: "Iosevka Nerd Font"
+                                    font.family: Fonts.icon
                                     font.pixelSize: window.s(24)
                                     color: window.crust
                                     text: icon 
@@ -1023,13 +1023,13 @@ Item {
                                     anchors.centerIn: parent
                                     spacing: window.s(8)
                                     Text {
-                                        font.family: "Iosevka Nerd Font"; font.pixelSize: window.s(18)
+                                        font.family: Fonts.icon; font.pixelSize: window.s(18)
                                         color: window.powerProfile === name ? window.crust : (profileMa.containsMouse ? window.text : window.subtext0)
                                         text: icon
                                         Behavior on color { ColorAnimation { duration: 200 } }
                                     }
                                     Text {
-                                        font.family: "JetBrains Mono"; font.weight: Font.Black; font.pixelSize: window.s(13)
+                                        font.family: Fonts.text; font.weight: Font.Black; font.pixelSize: window.s(13)
                                         color: window.powerProfile === name ? window.crust : (profileMa.containsMouse ? window.text : window.subtext0)
                                         text: label
                                         Behavior on color { ColorAnimation { duration: 200 } }

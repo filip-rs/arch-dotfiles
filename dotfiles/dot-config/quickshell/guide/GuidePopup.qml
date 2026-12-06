@@ -485,13 +485,13 @@ Item {
                             Layout.alignment: Qt.AlignVCenter
                             width: root.s(36); height: root.s(36); radius: root.s(10)
                             color: root.ambientPurple
-                            Text { anchors.centerIn: parent; text: "󰣇"; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(20); color: root.base }
+                            Text { anchors.centerIn: parent; text: "󰣇"; font.family: Fonts.icon; font.pixelSize: root.s(20); color: root.base }
                         }
                         ColumnLayout {
                             Layout.alignment: Qt.AlignVCenter
                             spacing: root.s(2)
-                            Text { text: "Imperative"; font.family: "JetBrains Mono"; font.weight: Font.Black; font.pixelSize: root.s(15); color: root.text; Layout.alignment: Qt.AlignLeft }
-                            Text { text: "v1.0.14"; font.family: "JetBrains Mono"; font.pixelSize: root.s(11); color: root.subtext0; Layout.alignment: Qt.AlignLeft }
+                            Text { text: "Imperative"; font.family: Fonts.text; font.weight: Font.Black; font.pixelSize: root.s(15); color: root.text; Layout.alignment: Qt.AlignLeft }
+                            Text { text: "v1.0.14"; font.family: Fonts.text; font.pixelSize: root.s(11); color: root.subtext0; Layout.alignment: Qt.AlignLeft }
                         }
                     }
                 }
@@ -513,9 +513,9 @@ Item {
                             anchors.fill: parent; anchors.leftMargin: root.s(15); spacing: root.s(12)
                             Item {
                                 Layout.preferredWidth: root.s(24); Layout.alignment: Qt.AlignVCenter
-                                Text { anchors.centerIn: parent; text: root.tabIcons[index]; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(18); color: parent.parent.parent.isActive ? root.ambientPurple : root.subtext0; Behavior on color { ColorAnimation{duration:150} } }
+                                Text { anchors.centerIn: parent; text: root.tabIcons[index]; font.family: Fonts.icon; font.pixelSize: root.s(18); color: parent.parent.parent.isActive ? root.ambientPurple : root.subtext0; Behavior on color { ColorAnimation{duration:150} } }
                             }
-                            Text { text: root.tabNames[index]; font.family: "JetBrains Mono"; font.weight: parent.parent.isActive ? Font.Bold : Font.Medium; font.pixelSize: root.s(13); color: parent.parent.isActive ? root.text : root.subtext0; Layout.fillWidth: true; Layout.alignment: Qt.AlignVCenter; Behavior on color { ColorAnimation{duration:150} } }
+                            Text { text: root.tabNames[index]; font.family: Fonts.text; font.weight: parent.parent.isActive ? Font.Bold : Font.Medium; font.pixelSize: root.s(13); color: parent.parent.isActive ? root.text : root.subtext0; Layout.fillWidth: true; Layout.alignment: Qt.AlignVCenter; Behavior on color { ColorAnimation{duration:150} } }
                         }
                         
                         Rectangle {
@@ -552,7 +552,7 @@ Item {
                         Text { 
                             id: arrowText
                             text: "" 
-                            font.family: "Iosevka Nerd Font"
+                            font.family: Fonts.icon
                             font.pixelSize: root.s(16)
                             color: closeHover.containsMouse ? root.red : root.subtext0
                             Behavior on color { ColorAnimation { duration: 150 } }
@@ -693,7 +693,7 @@ Item {
                                         Text { 
                                             anchors.centerIn: parent
                                             text: ""
-                                            font.family: "Iosevka Nerd Font"
+                                            font.family: Fonts.icon
                                             font.pixelSize: root.s(42)
                                             color: root.text
                                             visible: root.faceIconPath === ""
@@ -707,8 +707,8 @@ Item {
                             ColumnLayout {
                                 Layout.fillWidth: true; Layout.alignment: Qt.AlignVCenter; spacing: root.s(8)
                                 
-                                Text { text: root.sysUser; font.family: "JetBrains Mono"; font.weight: Font.Black; font.pixelSize: root.s(24); color: root.text }
-                                Text { text: "@" + root.sysHost; font.family: "JetBrains Mono"; font.pixelSize: root.s(14); color: root.subtext0 }
+                                Text { text: root.sysUser; font.family: Fonts.text; font.weight: Font.Black; font.pixelSize: root.s(24); color: root.text }
+                                Text { text: "@" + root.sysHost; font.family: Fonts.text; font.pixelSize: root.s(14); color: root.subtext0 }
                                 
                                 Rectangle { Layout.fillWidth: true; height: 1; color: Qt.alpha(root.surface1, 0.5); Layout.topMargin: root.s(5); Layout.bottomMargin: root.s(5) }
 
@@ -716,26 +716,26 @@ Item {
                                     spacing: root.s(15)
                                     RowLayout { 
                                         spacing: root.s(6)
-                                        Text { text: ""; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(16); color: root.blue }
-                                        Text { text: root.sysOS; font.family: "JetBrains Mono"; font.weight: Font.Medium; font.pixelSize: root.s(12); color: root.subtext0 } 
+                                        Text { text: ""; font.family: Fonts.icon; font.pixelSize: root.s(16); color: root.blue }
+                                        Text { text: root.sysOS; font.family: Fonts.text; font.weight: Font.Medium; font.pixelSize: root.s(12); color: root.subtext0 } 
                                     }
                                     RowLayout { 
                                         spacing: root.s(6)
-                                        Text { text: ""; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(16); color: root.peach }
-                                        Text { text: root.sysKernel; font.family: "JetBrains Mono"; font.weight: Font.Medium; font.pixelSize: root.s(12); color: root.subtext0 } 
+                                        Text { text: ""; font.family: Fonts.icon; font.pixelSize: root.s(16); color: root.peach }
+                                        Text { text: root.sysKernel; font.family: Fonts.text; font.weight: Font.Medium; font.pixelSize: root.s(12); color: root.subtext0 } 
                                     }
                                 }
                                 RowLayout {
                                     spacing: root.s(15)
                                     RowLayout { 
                                         spacing: root.s(6)
-                                        Text { text: ""; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(16); color: root.green }
-                                        Text { text: root.sysCPU; font.family: "JetBrains Mono"; font.weight: Font.Medium; font.pixelSize: root.s(12); color: root.subtext0; elide: Text.ElideRight; Layout.maximumWidth: root.s(220) } 
+                                        Text { text: ""; font.family: Fonts.icon; font.pixelSize: root.s(16); color: root.green }
+                                        Text { text: root.sysCPU; font.family: Fonts.text; font.weight: Font.Medium; font.pixelSize: root.s(12); color: root.subtext0; elide: Text.ElideRight; Layout.maximumWidth: root.s(220) } 
                                     }
                                     RowLayout { 
                                         spacing: root.s(6)
-                                        Text { text: "󰢮"; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(16); color: root.yellow }
-                                        Text { text: root.sysGPU; font.family: "JetBrains Mono"; font.weight: Font.Medium; font.pixelSize: root.s(12); color: root.subtext0; elide: Text.ElideRight; Layout.maximumWidth: root.s(220) } 
+                                        Text { text: "󰢮"; font.family: Fonts.icon; font.pixelSize: root.s(16); color: root.yellow }
+                                        Text { text: root.sysGPU; font.family: Fonts.text; font.weight: Font.Medium; font.pixelSize: root.s(12); color: root.subtext0; elide: Text.ElideRight; Layout.maximumWidth: root.s(220) } 
                                     }
                                 }
                             }
@@ -766,7 +766,7 @@ Item {
                                 Layout.alignment: Qt.AlignVCenter
                                 width: root.s(32); height: root.s(32); radius: root.s(8)
                                 color: root.surface0; border.color: root.surface2; border.width: 1
-                                Text { anchors.centerIn: parent; text: ""; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(20); color: root.text }
+                                Text { anchors.centerIn: parent; text: ""; font.family: Fonts.icon; font.pixelSize: root.s(20); color: root.text }
                             }
 
                             Row {
@@ -775,7 +775,7 @@ Item {
                                 Repeater {
                                     model: [ { l: "i", c: root.red }, { l: "l", c: root.peach }, { l: "y", c: root.yellow }, { l: "a", c: root.green }, { l: "m", c: root.sapphire }, { l: "i", c: root.blue }, { l: "r", c: root.mauve }, { l: "o", c: root.pink } ]
                                     Text {
-                                        text: modelData.l; font.family: "JetBrains Mono"; font.weight: Font.Black; font.pixelSize: root.s(14); color: modelData.c
+                                        text: modelData.l; font.family: Fonts.text; font.weight: Font.Black; font.pixelSize: root.s(14); color: modelData.c
                                         property real hoverOffset: authorMa.containsMouse ? root.s(-3) : 0
                                         transform: Translate { y: hoverOffset }
                                         Behavior on hoverOffset { NumberAnimation { duration: 300 + (index * 35); easing.type: Easing.OutBack } }
@@ -789,7 +789,7 @@ Item {
                                 Layout.alignment: Qt.AlignVCenter
                                 width: root.s(28); height: root.s(28); radius: root.s(6)
                                 color: authorMa.containsMouse ? root.surface1 : "transparent"
-                                Text { anchors.centerIn: parent; text: ""; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(14); color: authorMa.containsMouse ? root.mauve : root.subtext0; Behavior on color { ColorAnimation { duration: 150 } } }
+                                Text { anchors.centerIn: parent; text: ""; font.family: Fonts.icon; font.pixelSize: root.s(14); color: authorMa.containsMouse ? root.mauve : root.subtext0; Behavior on color { ColorAnimation { duration: 150 } } }
                             }
                         }
                         MouseArea {
@@ -824,8 +824,8 @@ Item {
 
                                 RowLayout {
                                     anchors.centerIn: parent; spacing: root.s(10)
-                                    Text { text: modelData.icon; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(16); color: root[modelData.color] }
-                                    Text { text: modelData.name; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: root.s(13); color: root.text }
+                                    Text { text: modelData.icon; font.family: Fonts.icon; font.pixelSize: root.s(16); color: root[modelData.color] }
+                                    Text { text: modelData.name; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: root.s(13); color: root.text }
                                 }
                                 MouseArea {
                                     id: navBtnMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -835,7 +835,7 @@ Item {
                         }
                     }
 
-                    Text { text: "System Architecture"; font.family: "JetBrains Mono"; font.weight: Font.Black; font.pixelSize: root.s(24); color: root.text; Layout.alignment: Qt.AlignVCenter; Layout.topMargin: root.s(5) }
+                    Text { text: "System Architecture"; font.family: Fonts.text; font.weight: Font.Black; font.pixelSize: root.s(24); color: root.text; Layout.alignment: Qt.AlignVCenter; Layout.topMargin: root.s(5) }
                     
                     GridLayout {
                         Layout.fillWidth: true
@@ -859,12 +859,12 @@ Item {
                                         id: sysIconBox
                                         anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
                                         width: root.s(36); height: root.s(36)
-                                        Text { anchors.centerIn: parent; text: model.icon; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(22); color: root[model.clr] }
+                                        Text { anchors.centerIn: parent; text: model.icon; font.family: Fonts.icon; font.pixelSize: root.s(22); color: root[model.clr] }
                                     }
                                     Column {
                                         anchors.left: sysIconBox.right; anchors.leftMargin: root.s(15); anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter; spacing: root.s(2)
-                                        Text { text: model.pkg; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: root.s(14); color: root.text }
-                                        Text { text: model.role; font.family: "JetBrains Mono"; font.pixelSize: root.s(11); color: root.subtext0 }
+                                        Text { text: model.pkg; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: root.s(14); color: root.text }
+                                        Text { text: model.role; font.family: Fonts.text; font.pixelSize: root.s(11); color: root.subtext0 }
                                     }
                                 }
                                 MouseArea { id: sysCardMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Quickshell.execDetached(["xdg-open", model.link]) }
@@ -889,8 +889,8 @@ Item {
 
                 ColumnLayout {
                     anchors.fill: parent; anchors.margins: root.s(20); spacing: root.s(20)
-                    Text { text: "Settings"; font.family: "JetBrains Mono"; font.weight: Font.Black; font.pixelSize: root.s(28); color: root.text; Layout.alignment: Qt.AlignVCenter }
-                    Text { text: "Settings interface coming soon."; font.family: "JetBrains Mono"; font.pixelSize: root.s(14); color: root.subtext0; Layout.alignment: Qt.AlignVCenter }
+                    Text { text: "Settings"; font.family: Fonts.text; font.weight: Font.Black; font.pixelSize: root.s(28); color: root.text; Layout.alignment: Qt.AlignVCenter }
+                    Text { text: "Settings interface coming soon."; font.family: Fonts.text; font.pixelSize: root.s(14); color: root.subtext0; Layout.alignment: Qt.AlignVCenter }
                     Item { Layout.fillHeight: true }
                 }
             }
@@ -934,8 +934,8 @@ Item {
                                 spacing: root.s(15)
 
                                 RowLayout {
-                                    Text { text: "󰇄"; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(18); color: root.mauve }
-                                    Text { text: "System Specifications"; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: root.s(14); color: root.text }
+                                    Text { text: "󰇄"; font.family: Fonts.icon; font.pixelSize: root.s(18); color: root.mauve }
+                                    Text { text: "System Specifications"; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: root.s(14); color: root.text }
                                 }
 
                                 Rectangle { Layout.fillWidth: true; height: 1; color: Qt.alpha(root.surface1, 0.5) }
@@ -949,44 +949,44 @@ Item {
                                     // Subblock 1: OS
                                     RowLayout {
                                         spacing: root.s(12)
-                                        Rectangle { width: root.s(36); height: root.s(36); radius: root.s(8); color: Qt.alpha(root.blue, 0.15); Text { anchors.centerIn: parent; text: ""; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(18); color: root.blue } }
+                                        Rectangle { width: root.s(36); height: root.s(36); radius: root.s(8); color: Qt.alpha(root.blue, 0.15); Text { anchors.centerIn: parent; text: ""; font.family: Fonts.icon; font.pixelSize: root.s(18); color: root.blue } }
                                         ColumnLayout {
                                             spacing: root.s(2)
-                                            Text { text: "Operating System"; font.family: "JetBrains Mono"; font.pixelSize: root.s(11); color: root.subtext0 }
-                                            Text { text: root.sysOS; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: root.s(13); color: root.text }
+                                            Text { text: "Operating System"; font.family: Fonts.text; font.pixelSize: root.s(11); color: root.subtext0 }
+                                            Text { text: root.sysOS; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: root.s(13); color: root.text }
                                         }
                                     }
 
                                     // Subblock 2: Kernel
                                     RowLayout {
                                         spacing: root.s(12)
-                                        Rectangle { width: root.s(36); height: root.s(36); radius: root.s(8); color: Qt.alpha(root.peach, 0.15); Text { anchors.centerIn: parent; text: ""; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(18); color: root.peach } }
+                                        Rectangle { width: root.s(36); height: root.s(36); radius: root.s(8); color: Qt.alpha(root.peach, 0.15); Text { anchors.centerIn: parent; text: ""; font.family: Fonts.icon; font.pixelSize: root.s(18); color: root.peach } }
                                         ColumnLayout {
                                             spacing: root.s(2)
-                                            Text { text: "Kernel Version"; font.family: "JetBrains Mono"; font.pixelSize: root.s(11); color: root.subtext0 }
-                                            Text { text: root.sysKernel; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: root.s(13); color: root.text }
+                                            Text { text: "Kernel Version"; font.family: Fonts.text; font.pixelSize: root.s(11); color: root.subtext0 }
+                                            Text { text: root.sysKernel; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: root.s(13); color: root.text }
                                         }
                                     }
 
                                     // Subblock 3: User/Host
                                     RowLayout {
                                         spacing: root.s(12)
-                                        Rectangle { width: root.s(36); height: root.s(36); radius: root.s(8); color: Qt.alpha(root.green, 0.15); Text { anchors.centerIn: parent; text: ""; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(18); color: root.green } }
+                                        Rectangle { width: root.s(36); height: root.s(36); radius: root.s(8); color: Qt.alpha(root.green, 0.15); Text { anchors.centerIn: parent; text: ""; font.family: Fonts.icon; font.pixelSize: root.s(18); color: root.green } }
                                         ColumnLayout {
                                             spacing: root.s(2)
-                                            Text { text: "Active User"; font.family: "JetBrains Mono"; font.pixelSize: root.s(11); color: root.subtext0 }
-                                            Text { text: root.sysUser + "@" + root.sysHost; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: root.s(13); color: root.text }
+                                            Text { text: "Active User"; font.family: Fonts.text; font.pixelSize: root.s(11); color: root.subtext0 }
+                                            Text { text: root.sysUser + "@" + root.sysHost; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: root.s(13); color: root.text }
                                         }
                                     }
 
                                     // Subblock 4: Uptime
                                     RowLayout {
                                         spacing: root.s(12)
-                                        Rectangle { width: root.s(36); height: root.s(36); radius: root.s(8); color: Qt.alpha(root.yellow, 0.15); Text { anchors.centerIn: parent; text: "󰔟"; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(18); color: root.yellow } }
+                                        Rectangle { width: root.s(36); height: root.s(36); radius: root.s(8); color: Qt.alpha(root.yellow, 0.15); Text { anchors.centerIn: parent; text: "󰔟"; font.family: Fonts.icon; font.pixelSize: root.s(18); color: root.yellow } }
                                         ColumnLayout {
                                             spacing: root.s(2)
-                                            Text { text: "System Uptime"; font.family: "JetBrains Mono"; font.pixelSize: root.s(11); color: root.subtext0 }
-                                            Text { text: root.sysUptime; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: root.s(13); color: root.text }
+                                            Text { text: "System Uptime"; font.family: Fonts.text; font.pixelSize: root.s(11); color: root.subtext0 }
+                                            Text { text: root.sysUptime; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: root.s(13); color: root.text }
                                         }
                                     }
 
@@ -994,11 +994,11 @@ Item {
                                     RowLayout {
                                         Layout.columnSpan: 2
                                         spacing: root.s(12)
-                                        Rectangle { width: root.s(36); height: root.s(36); radius: root.s(8); color: Qt.alpha(root.sapphire, 0.15); Text { anchors.centerIn: parent; text: ""; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(18); color: root.sapphire } }
+                                        Rectangle { width: root.s(36); height: root.s(36); radius: root.s(8); color: Qt.alpha(root.sapphire, 0.15); Text { anchors.centerIn: parent; text: ""; font.family: Fonts.icon; font.pixelSize: root.s(18); color: root.sapphire } }
                                         ColumnLayout {
                                             spacing: root.s(2)
-                                            Text { text: "Processor (CPU)"; font.family: "JetBrains Mono"; font.pixelSize: root.s(11); color: root.subtext0 }
-                                            Text { text: root.sysCPU; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: root.s(13); color: root.text; elide: Text.ElideRight; Layout.maximumWidth: root.s(450) }
+                                            Text { text: "Processor (CPU)"; font.family: Fonts.text; font.pixelSize: root.s(11); color: root.subtext0 }
+                                            Text { text: root.sysCPU; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: root.s(13); color: root.text; elide: Text.ElideRight; Layout.maximumWidth: root.s(450) }
                                         }
                                     }
 
@@ -1006,11 +1006,11 @@ Item {
                                     RowLayout {
                                         Layout.columnSpan: 2
                                         spacing: root.s(12)
-                                        Rectangle { width: root.s(36); height: root.s(36); radius: root.s(8); color: Qt.alpha(root.red, 0.15); Text { anchors.centerIn: parent; text: "󰢮"; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(18); color: root.red } }
+                                        Rectangle { width: root.s(36); height: root.s(36); radius: root.s(8); color: Qt.alpha(root.red, 0.15); Text { anchors.centerIn: parent; text: "󰢮"; font.family: Fonts.icon; font.pixelSize: root.s(18); color: root.red } }
                                         ColumnLayout {
                                             spacing: root.s(2)
-                                            Text { text: "Graphics (GPU)"; font.family: "JetBrains Mono"; font.pixelSize: root.s(11); color: root.subtext0 }
-                                            Text { text: root.sysGPU; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: root.s(13); color: root.text; elide: Text.ElideRight; Layout.maximumWidth: root.s(450) }
+                                            Text { text: "Graphics (GPU)"; font.family: Fonts.text; font.pixelSize: root.s(11); color: root.subtext0 }
+                                            Text { text: root.sysGPU; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: root.s(13); color: root.text; elide: Text.ElideRight; Layout.maximumWidth: root.s(450) }
                                         }
                                     }
                                 }
@@ -1076,11 +1076,11 @@ Item {
                                             
                                             ColumnLayout {
                                                 anchors.centerIn: parent; spacing: root.s(2)
-                                                Text { text: iIcon; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(26); color: root[cKey]; Layout.alignment: Qt.AlignHCenter }
-                                                Text { text: txtValue; font.family: "JetBrains Mono"; font.weight: Font.Black; font.pixelSize: root.s(18); color: root.text; Layout.alignment: Qt.AlignHCenter }
+                                                Text { text: iIcon; font.family: Fonts.icon; font.pixelSize: root.s(26); color: root[cKey]; Layout.alignment: Qt.AlignHCenter }
+                                                Text { text: txtValue; font.family: Fonts.text; font.weight: Font.Black; font.pixelSize: root.s(18); color: root.text; Layout.alignment: Qt.AlignHCenter }
                                             }
                                         }
-                                        Text { text: tTitle; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: root.s(12); color: root.subtext0; Layout.alignment: Qt.AlignHCenter }
+                                        Text { text: tTitle; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: root.s(12); color: root.subtext0; Layout.alignment: Qt.AlignHCenter }
                                     }
                                 }
                             }
@@ -1093,12 +1093,12 @@ Item {
                             ColumnLayout {
                                 anchors.fill: parent; anchors.margins: root.s(20); spacing: root.s(10)
                                 RowLayout {
-                                    Text { text: "󰋊"; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(16); color: root.mauve }
-                                    Text { text: "Storage"; font.family: "JetBrains Mono"; font.weight: Font.Bold; color: root.text; font.pixelSize: root.s(14) }
+                                    Text { text: "󰋊"; font.family: Fonts.icon; font.pixelSize: root.s(16); color: root.mauve }
+                                    Text { text: "Storage"; font.family: Fonts.text; font.weight: Font.Bold; color: root.text; font.pixelSize: root.s(14) }
                                     Item { Layout.fillWidth: true }
                                     Text {
                                         text: root.formatBytes(root.globalUsedDisk) + " / " + root.formatBytes(root.globalTotalDisk) + " (" + (root.globalTotalDisk > 0 ? Math.round((root.globalUsedDisk / root.globalTotalDisk) * 100) : 0) + "%)"
-                                        font.family: "JetBrains Mono"; font.pixelSize: root.s(12); color: root.subtext0
+                                        font.family: Fonts.text; font.pixelSize: root.s(12); color: root.subtext0
                                     }
                                 }
                                 Rectangle {
@@ -1159,7 +1159,7 @@ Item {
                                         Text {
                                             anchors.centerIn: parent
                                             text: root.netState === 0 ? "GO" : (root.netState === 4 ? "󰑐" : "󰑮")
-                                            font.family: root.netState === 0 ? "JetBrains Mono" : "Iosevka Nerd Font"
+                                            font.family: root.netState === 0 ? Fonts.text : Fonts.icon
                                             font.weight: Font.Black
                                             font.pixelSize: root.netState === 0 ? root.s(28) : root.s(32)
                                             color: (root.netState > 0 && root.netState < 4) ? root.blue : root.text
@@ -1177,7 +1177,7 @@ Item {
                                     
                                     Text {
                                         text: "SPEEDTEST"
-                                        font.family: "JetBrains Mono"; font.weight: Font.Bold
+                                        font.family: Fonts.text; font.weight: Font.Bold
                                         font.pixelSize: root.s(9); color: root.subtext0
                                         visible: root.netState === 0
                                         Layout.alignment: Qt.AlignHCenter
@@ -1220,14 +1220,14 @@ Item {
                                         spacing: root.s(6)
                                         Item {
                                             Layout.preferredWidth: root.s(16); Layout.preferredHeight: root.s(16)
-                                            Text { anchors.centerIn: parent; text: "󰅸"; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(16); color: root.peach }
+                                            Text { anchors.centerIn: parent; text: "󰅸"; font.family: Fonts.icon; font.pixelSize: root.s(16); color: root.peach }
                                         }
-                                        Text { text: "PING"; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: root.s(12); color: root.subtext0 }
+                                        Text { text: "PING"; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: root.s(12); color: root.subtext0 }
                                     }
                                     RowLayout {
                                         spacing: root.s(4)
-                                        Text { text: root.netState >= 2 ? root.displayPing.toFixed(0) : "..."; font.family: "JetBrains Mono"; font.weight: Font.Black; font.pixelSize: root.s(28); color: root.text }
-                                        Text { text: "ms"; font.family: "JetBrains Mono"; font.pixelSize: root.s(12); color: root.subtext0; Layout.alignment: Qt.AlignBottom; Layout.bottomMargin: root.s(5); visible: root.netState >= 2 }
+                                        Text { text: root.netState >= 2 ? root.displayPing.toFixed(0) : "..."; font.family: Fonts.text; font.weight: Font.Black; font.pixelSize: root.s(28); color: root.text }
+                                        Text { text: "ms"; font.family: Fonts.text; font.pixelSize: root.s(12); color: root.subtext0; Layout.alignment: Qt.AlignBottom; Layout.bottomMargin: root.s(5); visible: root.netState >= 2 }
                                     }
                                 }
 
@@ -1240,14 +1240,14 @@ Item {
                                         spacing: root.s(6)
                                         Item {
                                             Layout.preferredWidth: root.s(16); Layout.preferredHeight: root.s(16)
-                                            Text { anchors.centerIn: parent; text: "󰇚"; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(16); color: root.green }
+                                            Text { anchors.centerIn: parent; text: "󰇚"; font.family: Fonts.icon; font.pixelSize: root.s(16); color: root.green }
                                         }
-                                        Text { text: "DOWNLOAD"; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: root.s(12); color: root.subtext0 }
+                                        Text { text: "DOWNLOAD"; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: root.s(12); color: root.subtext0 }
                                     }
                                     RowLayout {
                                         spacing: root.s(4)
-                                        Text { text: root.netState >= 3 ? root.displayDown.toFixed(1) : "..."; font.family: "JetBrains Mono"; font.weight: Font.Black; font.pixelSize: root.s(28); color: root.green }
-                                        Text { text: "Mbps"; font.family: "JetBrains Mono"; font.pixelSize: root.s(12); color: root.subtext0; Layout.alignment: Qt.AlignBottom; Layout.bottomMargin: root.s(5); visible: root.netState >= 3 }
+                                        Text { text: root.netState >= 3 ? root.displayDown.toFixed(1) : "..."; font.family: Fonts.text; font.weight: Font.Black; font.pixelSize: root.s(28); color: root.green }
+                                        Text { text: "Mbps"; font.family: Fonts.text; font.pixelSize: root.s(12); color: root.subtext0; Layout.alignment: Qt.AlignBottom; Layout.bottomMargin: root.s(5); visible: root.netState >= 3 }
                                     }
                                 }
 
@@ -1260,14 +1260,14 @@ Item {
                                         spacing: root.s(6)
                                         Item {
                                             Layout.preferredWidth: root.s(16); Layout.preferredHeight: root.s(16)
-                                            Text { anchors.centerIn: parent; text: "󰕒"; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(16); color: root.mauve }
+                                            Text { anchors.centerIn: parent; text: "󰕒"; font.family: Fonts.icon; font.pixelSize: root.s(16); color: root.mauve }
                                         }
-                                        Text { text: "UPLOAD"; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: root.s(12); color: root.subtext0 }
+                                        Text { text: "UPLOAD"; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: root.s(12); color: root.subtext0 }
                                     }
                                     RowLayout {
                                         spacing: root.s(4)
-                                        Text { text: root.netState >= 4 ? root.displayUp.toFixed(1) : "..."; font.family: "JetBrains Mono"; font.weight: Font.Black; font.pixelSize: root.s(28); color: root.mauve }
-                                        Text { text: "Mbps"; font.family: "JetBrains Mono"; font.pixelSize: root.s(12); color: root.subtext0; Layout.alignment: Qt.AlignBottom; Layout.bottomMargin: root.s(5); visible: root.netState >= 4 }
+                                        Text { text: root.netState >= 4 ? root.displayUp.toFixed(1) : "..."; font.family: Fonts.text; font.weight: Font.Black; font.pixelSize: root.s(28); color: root.mauve }
+                                        Text { text: "Mbps"; font.family: Fonts.text; font.pixelSize: root.s(12); color: root.subtext0; Layout.alignment: Qt.AlignBottom; Layout.bottomMargin: root.s(5); visible: root.netState >= 4 }
                                     }
                                 }
                             }
@@ -1298,8 +1298,8 @@ Item {
                         Layout.fillWidth: true
                         ColumnLayout {
                             Layout.fillWidth: true; spacing: root.s(4)
-                            Text { text: "Interactive Modules"; font.family: "JetBrains Mono"; font.weight: Font.Black; font.pixelSize: root.s(28); color: root.text }
-                            Text { text: "Use arrow keys or select below to preview. Double-click or press Enter to toggle."; font.family: "JetBrains Mono"; font.pixelSize: root.s(13); color: root.subtext0 }
+                            Text { text: "Interactive Modules"; font.family: Fonts.text; font.weight: Font.Black; font.pixelSize: root.s(28); color: root.text }
+                            Text { text: "Use arrow keys or select below to preview. Double-click or press Enter to toggle."; font.family: Fonts.text; font.pixelSize: root.s(13); color: root.subtext0 }
                         }
                         
                         Item { Layout.fillWidth: true } 
@@ -1317,8 +1317,8 @@ Item {
 
                             RowLayout {
                                 anchors.centerIn: parent; spacing: root.s(8)
-                                Text { text: "󰐊"; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(20); color: root.base }
-                                Text { text: "PLAY"; font.family: "JetBrains Mono"; font.weight: Font.Black; font.pixelSize: root.s(14); color: root.base }
+                                Text { text: "󰐊"; font.family: Fonts.icon; font.pixelSize: root.s(20); color: root.base }
+                                Text { text: "PLAY"; font.family: Fonts.text; font.weight: Font.Black; font.pixelSize: root.s(14); color: root.base }
                             }
                             
                             MouseArea {
@@ -1418,16 +1418,16 @@ Item {
                                     Rectangle {
                                         Layout.alignment: Qt.AlignVCenter
                                         width: root.s(28); height: root.s(28); radius: root.s(6); color: Qt.alpha(root.base, 0.5)
-                                        Text { anchors.centerIn: parent; text: model.icon; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(14); color: isSelected ? root.ambientBlue : root.text }
+                                        Text { anchors.centerIn: parent; text: model.icon; font.family: Fonts.icon; font.pixelSize: root.s(14); color: isSelected ? root.ambientBlue : root.text }
                                     }
                                     Text { 
-                                        text: model.title; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: root.s(12)
+                                        text: model.title; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: root.s(12)
                                         color: root.text; Layout.fillWidth: true; Layout.alignment: Qt.AlignVCenter
                                         elide: Text.ElideRight 
                                     }
                                 }
                                 Text {
-                                    text: model.desc; font.family: "JetBrains Mono"; font.pixelSize: root.s(10); color: root.subtext0
+                                    text: model.desc; font.family: Fonts.text; font.pixelSize: root.s(10); color: root.subtext0
                                     Layout.alignment: Qt.AlignLeft; Layout.fillWidth: true; Layout.fillHeight: true
                                     wrapMode: Text.WordWrap; elide: Text.ElideRight
                                 }
@@ -1464,8 +1464,8 @@ Item {
                 ColumnLayout {
                     anchors.fill: parent; anchors.margins: root.s(20); spacing: root.s(20)
 
-                    Text { text: "Navigation & Control"; font.family: "JetBrains Mono"; font.weight: Font.Black; font.pixelSize: root.s(28); color: root.text; Layout.alignment: Qt.AlignVCenter }
-                    Text { text: "Click any row below to instantly execute the keybind command."; font.family: "JetBrains Mono"; font.pixelSize: root.s(14); color: root.subtext0; Layout.alignment: Qt.AlignVCenter }
+                    Text { text: "Navigation & Control"; font.family: Fonts.text; font.weight: Font.Black; font.pixelSize: root.s(28); color: root.text; Layout.alignment: Qt.AlignVCenter }
+                    Text { text: "Click any row below to instantly execute the keybind command."; font.family: Fonts.text; font.pixelSize: root.s(14); color: root.subtext0; Layout.alignment: Qt.AlignVCenter }
                     
                     ScrollView {
                         Layout.fillWidth: true; Layout.fillHeight: true
@@ -1484,7 +1484,7 @@ Item {
                                 RowLayout {
                                     anchors.fill: parent; anchors.margins: root.s(10); spacing: root.s(10)
                                     
-                                    Text { text: "Workspaces (SUPER + 1-9)"; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: root.s(13); color: root.text; Layout.alignment: Qt.AlignVCenter }
+                                    Text { text: "Workspaces (SUPER + 1-9)"; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: root.s(13); color: root.text; Layout.alignment: Qt.AlignVCenter }
                                     Item { Layout.fillWidth: true }
                                     
                                     Repeater {
@@ -1494,7 +1494,7 @@ Item {
                                             Layout.preferredWidth: root.s(32); Layout.preferredHeight: root.s(32); radius: root.s(6)
                                             color: wsMa.containsMouse ? root.surface1 : root.surface0
                                             border.color: wsMa.containsMouse ? root.peach : "transparent"; border.width: 1
-                                            Text { anchors.centerIn: parent; text: parent.wsNum; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: root.s(12); color: root.peach }
+                                            Text { anchors.centerIn: parent; text: parent.wsNum; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: root.s(12); color: root.peach }
                                             
                                             MouseArea {
                                                 id: wsMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -1522,7 +1522,7 @@ Item {
                                         anchors.left: parent.left; anchors.bottom: parent.bottom
                                         anchors.leftMargin: root.s(4); anchors.bottomMargin: root.s(4)
                                         text: model.action
-                                        font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: root.s(13)
+                                        font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: root.s(13)
                                         color: root.peach
                                     }
 
@@ -1539,19 +1539,19 @@ Item {
                                                 anchors.verticalCenter: parent.verticalCenter; spacing: root.s(8)
                                                 Rectangle { 
                                                     width: k1Text.implicitWidth + root.s(16); height: root.s(26); radius: root.s(4); color: root.surface0; border.color: root.surface2; border.width: 1; visible: model.k1 !== ""
-                                                    Text { id: k1Text; anchors.centerIn: parent; text: model.k1; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: root.s(11); color: root.peach }
+                                                    Text { id: k1Text; anchors.centerIn: parent; text: model.k1; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: root.s(11); color: root.peach }
                                                 }
-                                                Text { text: "+"; font.family: "JetBrains Mono"; font.pixelSize: root.s(12); color: root.overlay0; visible: model.k1 !== "" && model.k2 !== ""; anchors.verticalCenter: parent.verticalCenter }
+                                                Text { text: "+"; font.family: Fonts.text; font.pixelSize: root.s(12); color: root.overlay0; visible: model.k1 !== "" && model.k2 !== ""; anchors.verticalCenter: parent.verticalCenter }
                                                 Rectangle { 
                                                     width: k2Text.implicitWidth + root.s(16); height: root.s(26); radius: root.s(4); color: root.surface0; border.color: root.surface2; border.width: 1; visible: model.k2 !== ""
-                                                    Text { id: k2Text; anchors.centerIn: parent; text: model.k2; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: root.s(11); color: root.peach }
+                                                    Text { id: k2Text; anchors.centerIn: parent; text: model.k2; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: root.s(11); color: root.peach }
                                                 }
                                             }
                                         }
                                         
                                         Text { 
                                             text: model.action
-                                            font.family: "JetBrains Mono"
+                                            font.family: Fonts.text
                                             font.pixelSize: root.s(13)
                                             color: root.text
                                             Layout.fillWidth: true
@@ -1586,7 +1586,7 @@ Item {
                 ColumnLayout {
                     anchors.fill: parent; anchors.margins: root.s(20); spacing: root.s(20)
 
-                    Text { text: "Theming Engine"; font.family: "JetBrains Mono"; font.weight: Font.Black; font.pixelSize: root.s(28); color: root.text; Layout.alignment: Qt.AlignVCenter }
+                    Text { text: "Theming Engine"; font.family: Fonts.text; font.weight: Font.Black; font.pixelSize: root.s(28); color: root.text; Layout.alignment: Qt.AlignVCenter }
                     
                     Rectangle {
                         Layout.fillWidth: true; Layout.preferredHeight: root.s(160); radius: root.s(12)
@@ -1601,9 +1601,9 @@ Item {
                                 Layout.alignment: Qt.AlignVCenter; spacing: root.s(8)
                                 Rectangle { 
                                     Layout.alignment: Qt.AlignHCenter; width: root.s(60); height: root.s(60); radius: root.s(10); color: root.surface1
-                                    Text { anchors.centerIn: parent; text: ""; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(28); color: root.text } 
+                                    Text { anchors.centerIn: parent; text: ""; font.family: Fonts.icon; font.pixelSize: root.s(28); color: root.text } 
                                 }
-                                Text { text: "Wallpaper"; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: root.s(12); color: root.text; Layout.alignment: Qt.AlignHCenter }
+                                Text { text: "Wallpaper"; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: root.s(12); color: root.text; Layout.alignment: Qt.AlignHCenter }
                             }
                             
                             // Animated Data Flow 1
@@ -1647,7 +1647,7 @@ Item {
 
                                 ColumnLayout {
                                     anchors.centerIn: parent; spacing: root.s(8)
-                                    Text { text: "Matugen Core"; font.family: "JetBrains Mono"; font.weight: Font.Black; font.pixelSize: root.s(15); color: root.ambientPurple; Layout.alignment: Qt.AlignHCenter }
+                                    Text { text: "Matugen Core"; font.family: Fonts.text; font.weight: Font.Black; font.pixelSize: root.s(15); color: root.ambientPurple; Layout.alignment: Qt.AlignHCenter }
                                     RowLayout {
                                         spacing: root.s(4); Layout.alignment: Qt.AlignHCenter
                                         Repeater {
@@ -1699,16 +1699,16 @@ Item {
                                 Layout.alignment: Qt.AlignVCenter; spacing: root.s(8)
                                 Rectangle { 
                                     Layout.alignment: Qt.AlignHCenter; width: root.s(60); height: root.s(60); radius: root.s(10); color: root.surface1
-                                    Text { anchors.centerIn: parent; text: "󰏘"; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(28); color: root.text } 
+                                    Text { anchors.centerIn: parent; text: "󰏘"; font.family: Fonts.icon; font.pixelSize: root.s(28); color: root.text } 
                                 }
-                                Text { text: "Templates"; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: root.s(12); color: root.text; Layout.alignment: Qt.AlignHCenter }
+                                Text { text: "Templates"; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: root.s(12); color: root.text; Layout.alignment: Qt.AlignHCenter }
                             }
 
                             Item { Layout.fillWidth: true } 
                         }
                     }
 
-                    Text { text: "When you change wallpapers, Matugen extracts the dominant colors and injects them directly into these configuration files in real-time:"; font.family: "JetBrains Mono"; font.pixelSize: root.s(13); color: root.subtext0; Layout.fillWidth: true; wrapMode: Text.WordWrap; Layout.alignment: Qt.AlignVCenter }
+                    Text { text: "When you change wallpapers, Matugen extracts the dominant colors and injects them directly into these configuration files in real-time:"; font.family: Fonts.text; font.pixelSize: root.s(13); color: root.subtext0; Layout.fillWidth: true; wrapMode: Text.WordWrap; Layout.alignment: Qt.AlignVCenter }
 
                     GridLayout {
                         Layout.fillWidth: true; Layout.fillHeight: true
@@ -1735,9 +1735,9 @@ Item {
                                     anchors.fill: parent; anchors.margins: root.s(10); spacing: root.s(10)
                                     Item {
                                         Layout.preferredWidth: root.s(24); Layout.alignment: Qt.AlignVCenter
-                                        Text { anchors.centerIn: parent; text: modelData.i; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(16); color: root[modelData.c] }
+                                        Text { anchors.centerIn: parent; text: modelData.i; font.family: Fonts.icon; font.pixelSize: root.s(16); color: root[modelData.c] }
                                     }
-                                    Text { text: modelData.f; font.family: "JetBrains Mono"; font.weight: Font.Medium; font.pixelSize: root.s(12); color: root.text; Layout.fillWidth: true; Layout.alignment: Qt.AlignVCenter }
+                                    Text { text: modelData.f; font.family: Fonts.text; font.weight: Font.Medium; font.pixelSize: root.s(12); color: root.text; Layout.fillWidth: true; Layout.alignment: Qt.AlignVCenter }
                                 }
                                 MouseArea { id: tplMa; anchors.fill: parent; hoverEnabled: true }
                             }
@@ -1780,11 +1780,11 @@ Item {
                 ColumnLayout {
                     anchors.fill: parent; anchors.margins: root.s(20); spacing: root.s(15)
 
-                    Text { text: "Weather Configuration"; font.family: "JetBrains Mono"; font.weight: Font.Black; font.pixelSize: root.s(28); color: root.text; Layout.alignment: Qt.AlignVCenter }
+                    Text { text: "Weather Configuration"; font.family: Fonts.text; font.weight: Font.Black; font.pixelSize: root.s(28); color: root.text; Layout.alignment: Qt.AlignVCenter }
                     
                     Text { 
                         text: "To use the weather widget, please enter your OpenWeatherMap API Key.\nThen, search for your city's exact City ID on OpenWeatherMap and enter it below."
-                        font.family: "JetBrains Mono"; font.pixelSize: root.s(13); color: root.subtext0
+                        font.family: Fonts.text; font.pixelSize: root.s(13); color: root.subtext0
                         Layout.fillWidth: true; wrapMode: Text.WordWrap; Layout.alignment: Qt.AlignVCenter 
                     }
                     
@@ -1795,13 +1795,13 @@ Item {
                         
                         RowLayout {
                             anchors.fill: parent; anchors.margins: root.s(10); spacing: root.s(10)
-                            Text { text: "󰌆"; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(18); color: root.subtext0 }
+                            Text { text: "󰌆"; font.family: Fonts.icon; font.pixelSize: root.s(18); color: root.subtext0 }
                             
                             TextInput {
                                 id: apiKeyInput
                                 Layout.fillWidth: true; Layout.fillHeight: true
                                 verticalAlignment: TextInput.AlignVCenter
-                                font.family: "JetBrains Mono"; font.pixelSize: root.s(13); color: root.text
+                                font.family: Fonts.text; font.pixelSize: root.s(13); color: root.text
                                 clip: true; selectByMouse: true
                                 
                                 echoMode: weatherTab.apiKeyVisible ? TextInput.Normal : TextInput.Password
@@ -1815,7 +1815,7 @@ Item {
                                 Text { 
                                     anchors.centerIn: parent
                                     text: weatherTab.apiKeyVisible ? "󰈈" : "󰈉" 
-                                    font.family: "Iosevka Nerd Font"
+                                    font.family: Fonts.icon
                                     font.pixelSize: root.s(18)
                                     color: eyeMa.containsMouse ? root.blue : root.subtext0
                                     Behavior on color { ColorAnimation { duration: 150 } }
@@ -1833,7 +1833,7 @@ Item {
                         TextInput {
                             id: cityIdInput
                             anchors.fill: parent; anchors.margins: root.s(10); verticalAlignment: TextInput.AlignVCenter
-                            font.family: "JetBrains Mono"; font.pixelSize: root.s(13); color: root.text; clip: true; selectByMouse: true
+                            font.family: Fonts.text; font.pixelSize: root.s(13); color: root.text; clip: true; selectByMouse: true
                             Text { text: "City ID (e.g. 2624652)"; color: root.subtext0; visible: !parent.text && !parent.activeFocus; font: parent.font; anchors.verticalCenter: parent.verticalCenter }
                         }
                     }
@@ -1841,7 +1841,7 @@ Item {
                     RowLayout {
                         Layout.fillWidth: true; spacing: root.s(15); Layout.topMargin: root.s(10)
                         
-                        Text { text: "Units:"; font.family: "JetBrains Mono"; font.weight: Font.Bold; font.pixelSize: root.s(13); color: root.text }
+                        Text { text: "Units:"; font.family: Fonts.text; font.weight: Font.Bold; font.pixelSize: root.s(13); color: root.text }
                         
                         RowLayout {
                             spacing: root.s(5)
@@ -1856,7 +1856,7 @@ Item {
 
                                     Text { 
                                         anchors.centerIn: parent; text: modelData
-                                        font.family: "JetBrains Mono"; font.pixelSize: root.s(11); font.capitalization: Font.Capitalize
+                                        font.family: Fonts.text; font.pixelSize: root.s(11); font.capitalization: Font.Capitalize
                                         color: weatherTab.selectedUnit === modelData ? root.mauve : root.subtext0 
                                     }
                                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: weatherTab.selectedUnit = modelData }
@@ -1881,8 +1881,8 @@ Item {
 
                             RowLayout {
                                 anchors.centerIn: parent; spacing: root.s(8)
-                                Text { text: "󰆓"; font.family: "Iosevka Nerd Font"; font.pixelSize: root.s(18); color: root.base }
-                                Text { text: "Save Config"; font.family: "JetBrains Mono"; font.weight: Font.Black; font.pixelSize: root.s(14); color: root.base }
+                                Text { text: "󰆓"; font.family: Fonts.icon; font.pixelSize: root.s(18); color: root.base }
+                                Text { text: "Save Config"; font.family: Fonts.text; font.weight: Font.Black; font.pixelSize: root.s(14); color: root.base }
                             }
                             MouseArea { id: saveMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: weatherTab.saveWeatherConfig() }
                         }

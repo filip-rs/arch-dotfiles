@@ -432,7 +432,7 @@ Item {
                                 text: window.stateLabel
                                 color: window.stateColor
                                 font.pixelSize: window.s(22)
-                                font.family: "JetBrainsMono NF"
+                                font.family: Fonts.text
                                 font.bold: true
                             }
                         }
@@ -446,7 +446,7 @@ Item {
                                   : "No tunnel"
                             color: window.text
                             font.pixelSize: window.s(17)
-                            font.family: "JetBrainsMono NF"
+                            font.family: Fonts.text
                             elide: Text.ElideRight
                         }
 
@@ -455,7 +455,7 @@ Item {
                             text: window.isUp ? window.relayHostname : "Traffic is not protected"
                             color: window.subtext0
                             font.pixelSize: window.s(13)
-                            font.family: "JetBrainsMono NF"
+                            font.family: Fonts.text
                             elide: Text.ElideRight
                         }
 
@@ -465,7 +465,7 @@ Item {
                             text: window.exitIpv4
                             color: window.overlay1
                             font.pixelSize: window.s(12)
-                            font.family: "JetBrainsMono NF"
+                            font.family: Fonts.text
                             elide: Text.ElideRight
                         }
 
@@ -491,7 +491,7 @@ Item {
                                         text: parent.pretty
                                         color: window.teal
                                         font.pixelSize: window.s(10)
-                                        font.family: "JetBrainsMono NF"
+                                        font.family: Fonts.text
                                     }
                                 }
                             }
@@ -517,7 +517,7 @@ Item {
                         text: window.isTransitioning ? "…" : (window.isUp ? "Disconnect" : "Connect")
                         color: window.crust
                         font.pixelSize: window.s(17)
-                        font.family: "JetBrainsMono NF"
+                        font.family: Fonts.text
                         font.bold: true
                     }
 
@@ -534,7 +534,7 @@ Item {
                     text: "RECENT"
                     color: window.overlay0
                     font.pixelSize: window.s(11)
-                    font.family: "JetBrainsMono NF"
+                    font.family: Fonts.text
                     font.bold: true
                     visible: window.recents.length > 0
                 }
@@ -572,7 +572,7 @@ Item {
                                       : window.countryName(parent.cc)
                                 color: window.text
                                 font.pixelSize: window.s(13)
-                                font.family: "JetBrainsMono NF"
+                                font.family: Fonts.text
                                 elide: Text.ElideRight
                             }
 
@@ -614,7 +614,7 @@ Item {
                             text: "󰍉"
                             color: window.overlay1
                             font.pixelSize: window.s(15)
-                            font.family: "JetBrainsMono NF"
+                            font.family: Fonts.text
                         }
 
                         TextInput {
@@ -622,7 +622,7 @@ Item {
                             Layout.fillWidth: true
                             color: window.text
                             font.pixelSize: window.s(14)
-                            font.family: "JetBrainsMono NF"
+                            font.family: Fonts.text
                             verticalAlignment: TextInput.AlignVCenter
                             clip: true
                             onTextChanged: window.search = text
@@ -707,7 +707,7 @@ Item {
                                         text: countryRow.isOpen ? "󰅀" : "󰅂"
                                         color: window.overlay0
                                         font.pixelSize: window.s(12)
-                                        font.family: "JetBrainsMono NF"
+                                        font.family: Fonts.text
                                     }
 
                                     Text {
@@ -715,7 +715,7 @@ Item {
                                         text: countryRow.modelData.name
                                         color: window.text
                                         font.pixelSize: window.s(14)
-                                        font.family: "JetBrainsMono NF"
+                                        font.family: Fonts.text
                                         font.bold: countryRow.countrySelected
                                         elide: Text.ElideRight
                                     }
@@ -724,7 +724,7 @@ Item {
                                         text: countryRow.modelData.servers
                                         color: window.overlay0
                                         font.pixelSize: window.s(11)
-                                        font.family: "JetBrainsMono NF"
+                                        font.family: Fonts.text
                                     }
 
                                     Rectangle {
@@ -738,7 +738,7 @@ Item {
                                             text: countryRow.countrySelected ? "󰸞" : "󰐕"
                                             color: countryRow.countrySelected ? window.stateColor : window.overlay0
                                             font.pixelSize: window.s(12)
-                                            font.family: "JetBrainsMono NF"
+                                            font.family: Fonts.text
                                         }
 
                                         MouseArea {
@@ -791,7 +791,7 @@ Item {
                                             text: cityRow.citySelected ? "󰸞" : "󰆤"
                                             color: cityRow.citySelected ? window.stateColor : window.overlay0
                                             font.pixelSize: window.s(11)
-                                            font.family: "JetBrainsMono NF"
+                                            font.family: Fonts.text
                                         }
 
                                         Text {
@@ -799,7 +799,7 @@ Item {
                                             text: cityRow.modelData.name
                                             color: cityRow.citySelected ? window.text : window.subtext1
                                             font.pixelSize: window.s(13)
-                                            font.family: "JetBrainsMono NF"
+                                            font.family: Fonts.text
                                             font.bold: cityRow.citySelected
                                             elide: Text.ElideRight
                                         }
@@ -808,7 +808,7 @@ Item {
                                             text: cityRow.modelData.servers
                                             color: window.overlay0
                                             font.pixelSize: window.s(11)
-                                            font.family: "JetBrainsMono NF"
+                                            font.family: Fonts.text
                                         }
                                     }
 

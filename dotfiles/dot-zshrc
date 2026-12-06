@@ -35,13 +35,15 @@ setopt INC_APPEND_HISTORY SHARE_HISTORY HIST_IGNORE_SPACE HIST_IGNORE_ALL_DUPS \
 
 # ── Completion ───────────────────────────────────────────────────────
 # A full rebuild of the dump (scanning every completion file) runs at most
-# once a day; other shells load the cached one.
+# once a day; other shells load the cached one. compinit only rewrites the
+# dump when the set of completion files changed, so touch it after a full
+# run: otherwise it stays older than a day and every shell does the full run.
 autoload -Uz compinit
 () {
   setopt local_options extended_glob
   local dump=${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump
   [[ -d ${dump:h} ]] || mkdir -p ${dump:h}
-  if [[ -n $dump(#qN.mh-24) ]]; then compinit -C -d $dump; else compinit -d $dump; fi
+  if [[ -n $dump(#qN.mh-24) ]]; then compinit -C -d $dump; else compinit -d $dump && touch $dump; fi
 }
 # Case-insensitive, - and _ interchangeable, then partial-word matching
 zstyle ':completion:*' matcher-list 'm:{[:lower:][:upper:]-_}={[:upper:][:lower:]_-}' 'r:|=*' 'l:|=* r:|=*'
