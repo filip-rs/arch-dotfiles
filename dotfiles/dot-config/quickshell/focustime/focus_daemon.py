@@ -278,9 +278,9 @@ class DaemonTracker:
 
         hourly_data = [0] * 48
         try:
-            c.execute('SELECT hour, SUM(seconds) FROM focus_hourly WHERE log_date = ? GROUP BY hour', (target_date.isoformat(),))
-            for hr, secs in c.fetchall():
-                if 0 <= hr <= 23: hourly_data[hr * 2] += secs
+            # focus_intervals only: every tick lands in exactly one table
+            # (flush() writes hourly AND intervals, so adding both would
+            # double-count). 15-min buckets map to 30-min slots via idx // 2.
             c.execute('SELECT interval_idx, SUM(seconds) FROM focus_intervals WHERE log_date = ? GROUP BY interval_idx', (target_date.isoformat(),))
             for idx, secs in c.fetchall():
                 if 0 <= idx < 96: hourly_data[idx // 2] += secs

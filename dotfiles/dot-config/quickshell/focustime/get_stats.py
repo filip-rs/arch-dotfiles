@@ -186,11 +186,9 @@ def main():
 
     hourly_data = [0] * 48
     try:
-        q, p = build_query('SELECT hour, SUM(seconds) FROM focus_hourly WHERE log_date = ?', (target_date.isoformat(),), app_filter)
-        c.execute(q + " GROUP BY hour", p)
-        for hr, secs in c.fetchall():
-            if 0 <= hr <= 23: hourly_data[hr * 2] += secs
-            
+        # focus_intervals only: the daemon writes every tick into both
+        # focus_hourly and focus_intervals, so summing both tables
+        # double-counts. 15-min buckets -> 30-min slots via idx // 2.
         q, p = build_query('SELECT interval_idx, SUM(seconds) FROM focus_intervals WHERE log_date = ?', (target_date.isoformat(),), app_filter)
         c.execute(q + " GROUP BY interval_idx", p)
         for idx, secs in c.fetchall():
