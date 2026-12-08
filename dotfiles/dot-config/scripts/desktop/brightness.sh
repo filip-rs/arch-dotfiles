@@ -2,15 +2,19 @@
 # brightness.sh up|down|min|max|kbd-up|kbd-down
 #
 # Screen brightness moves along a ladder that is fine near the bottom and
-# coarse near the top: the steps grow like Fibonacci (1, 2, 3, 5, 8) and are
-# capped at 10 points, so the top is reached in tens rather than in one jump.
+# coarse near the top, so the top is reached in tens rather than in one jump.
 # A value between two rungs (set elsewhere) snaps to the next rung in the
 # direction pressed. SwayOSD sets the value and shows the popup.
+#
+# On the laptop amdgpu treats everything up to ~5.5% as its lowest level, so
+# the ladder starts at 5. The amdgpu_bl_floor module (~/Programming/
+# amdgpu-bl-floor) pushes that level and the ones just above it darker, so the
+# rungs 5-10 cover what used to sit below the old floor.
 #
 # The keyboard backlight has only a few hardware levels; it steps by one and
 # shows them as a segmented bar.
 
-LEVELS=(1 2 4 7 12 20 30 40 50 60 70 80 90 100)
+LEVELS=(5 6 7 8 10 12 15 20 30 40 50 60 70 80 90 100)
 
 screen() {
     local cur max pct10 target="" i
@@ -18,6 +22,7 @@ screen() {
     max=$(brightnessctl -c backlight m 2>/dev/null)
     [ -n "$max" ] && [ "$max" -gt 0 ] || exit 0 # no backlight (desktop monitors)
     pct10=$(( cur * 1000 / max ))               # tenths of a percent
+    (( pct10 < LEVELS[0] * 10 )) && pct10=$(( LEVELS[0] * 10 )) # all of that is the floor
 
     case "$1" in
         up)
