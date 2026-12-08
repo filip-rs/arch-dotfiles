@@ -12,7 +12,6 @@ set -euo pipefail
 SPLIT_DIR="$HOME/.config/scripts/desktop/WallpaperSplitter"
 SPLITTER="$SPLIT_DIR/split_wallpaper.py"
 CACHE_DIR="$HOME/.cache/wallpaper_splits"
-THEME_APPLY="$HOME/.config/scripts/desktop/theme_apply.sh"
 
 LEFT_OUTPUT="DP-2"
 CENTER_OUTPUT="DP-1"
@@ -123,15 +122,15 @@ done
 mkdir -p "$HOME/.cache/wallpaper"
 printf '%s\n' "$src" > "$HOME/.cache/wallpaper/current"
 
-# ── Theme: always regenerate from the new wallpaper ──
+# ── Theme: always follow the new wallpaper ──
+# Auto-match picks the closest premade theme again, light wallpaper colours
+# stay light, anything else (including a premade theme) goes to wallpaper colours.
 current_theme=$(cat "$HOME/.cache/current_theme" 2>/dev/null || true)
-if [ "$current_theme" = "wallpaper-light" ]; then
-    MATUGEN_MODE="light"; APPLY_MODE="wallpaper-light"
-else
-    MATUGEN_MODE="dark";  APPLY_MODE="wallpaper"
-fi
+case "$current_theme" in
+    wallpaper-light | match) THEME_MODE="$current_theme" ;;
+    *)                       THEME_MODE="wallpaper" ;;
+esac
 
-bash "$HOME/.config/scripts/desktop/matugen_apply.sh" "$src" "$MATUGEN_MODE" || true
-bash "$THEME_APPLY" "$APPLY_MODE" 2>/dev/null || true
+bash "$HOME/.config/scripts/desktop/theme_set.sh" "$THEME_MODE" --image "$src" 2>/dev/null || true
 
 echo "Done: $basename_raw applied ($mode_tag)"

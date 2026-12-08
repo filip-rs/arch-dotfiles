@@ -670,9 +670,14 @@ Item {
                         model: window.filtered
                         boundsBehavior: Flickable.StopAtBounds
 
+                        SmoothScroll { id: countryScroll; flickable: countryList }
+
                         ScrollBar.vertical: ScrollBar {
                             policy: ScrollBar.AsNeeded
                             width: window.s(5)
+                            // SmoothScroll moves the list without it counting
+                            // as "moving", which is what normally shows the bar
+                            active: countryScroll.active || countryList.moving || hovered || pressed
                         }
 
                         delegate: Column {

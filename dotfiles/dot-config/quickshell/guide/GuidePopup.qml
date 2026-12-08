@@ -907,11 +907,18 @@ Item {
                 transform: Translate { y: slideY }
                 Behavior on opacity { NumberAnimation { duration: 250 } }
 
+                // Beside the ScrollView, not in it: a second child would stop
+                // the ScrollView sizing itself from its one content item.
+                SmoothScroll { id: systemSmooth; flickable: systemScroll.contentItem }
+
                 ScrollView {
+                    id: systemScroll
                     anchors.fill: parent
                     contentWidth: availableWidth
                     clip: true
                     ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+                    ScrollBar.vertical.active: systemSmooth.active || systemScroll.contentItem.moving
+                                               || ScrollBar.vertical.hovered || ScrollBar.vertical.pressed
 
                     ColumnLayout {
                         width: parent.width
@@ -1467,10 +1474,15 @@ Item {
                     Text { text: "Navigation & Control"; font.family: Fonts.text; font.weight: Font.Black; font.pixelSize: root.s(28); color: root.text; Layout.alignment: Qt.AlignVCenter }
                     Text { text: "Click any row below to instantly execute the keybind command."; font.family: Fonts.text; font.pixelSize: root.s(14); color: root.subtext0; Layout.alignment: Qt.AlignVCenter }
                     
+                    SmoothScroll { id: bindsSmooth; flickable: bindsScroll.contentItem }
+
                     ScrollView {
+                        id: bindsScroll
                         Layout.fillWidth: true; Layout.fillHeight: true
                         contentWidth: availableWidth
                         clip: true; ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+                        ScrollBar.vertical.active: bindsSmooth.active || bindsScroll.contentItem.moving
+                                                   || ScrollBar.vertical.hovered || ScrollBar.vertical.pressed
                         
                         GridLayout {
                             width: parent.width; columns: 2; rowSpacing: root.s(10); columnSpacing: root.s(15)

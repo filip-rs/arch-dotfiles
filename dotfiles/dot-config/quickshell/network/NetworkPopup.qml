@@ -1627,7 +1627,7 @@ Item {
                                     }
                                 }
 
-                                color: locksList ? "#2affffff" : "#0effffff"
+                                color: locksList ? Qt.rgba(window.text.r, window.text.g, window.text.b, 0.165) : Qt.rgba(window.text.r, window.text.g, window.text.b, 0.055)
                                 Behavior on color { ColorAnimation { duration: 200 } }
                                 
                                 // Fail flash background
@@ -1970,8 +1970,8 @@ Item {
                 width: window.s(360)
                 height: window.s(54)
                 radius: window.s(14)
-                color: "#1affffff" 
-                border.color: "#1affffff"
+                color: Qt.rgba(window.text.r, window.text.g, window.text.b, 0.102) 
+                border.color: Qt.rgba(window.text.r, window.text.g, window.text.b, 0.102)
                 border.width: 1
 
                 RowLayout {
@@ -2016,7 +2016,7 @@ Item {
                         }
                     }
 
-                    Rectangle { width: 1; Layout.fillHeight: true; Layout.margins: window.s(5); color: "#33ffffff" }
+                    Rectangle { width: 1; Layout.fillHeight: true; Layout.margins: window.s(5); color: Qt.rgba(window.text.r, window.text.g, window.text.b, 0.200) }
 
                     // Bluetooth Mode Button
                     Rectangle {

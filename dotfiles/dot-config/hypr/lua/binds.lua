@@ -164,6 +164,7 @@ local panels = {
 	{ key = "N", target = "network", desc = "Network" },
 	{ key = "V", target = "volume", desc = "Volume" },
 	{ key = "C", target = "caffeine", desc = "Caffeine" },
+	{ key = "T", target = "themes", desc = "Theme picker" },
 }
 
 for _, p in ipairs(panels) do
@@ -176,7 +177,7 @@ end
 
 hl.bind(mod .. " + SHIFT + T", hl.dsp.exec_cmd(qs .. " toggle focustime --anchor=center"), d("Panels: Focus time"))
 hl.bind(mod .. " + CTRL + SHIFT + G", hl.dsp.exec_cmd(qs .. " toggle guide --anchor=center"), d("Panels: This guide"))
-hl.bind(mod .. " + CTRL + SPACE", hl.dsp.exec_cmd(scr .. "/qs_menu.sh"), d("Panels: Panel and theme menu"))
+hl.bind(mod .. " + CTRL + SPACE", hl.dsp.exec_cmd(scr .. "/qs_menu.sh"), d("Panels: Panel menu"))
 
 -- ─────────────────────────── apps & URLs ─────────────────────────
 

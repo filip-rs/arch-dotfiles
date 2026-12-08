@@ -61,7 +61,8 @@ var DOCKED = {
 var CENTRED = {
     "monitors":  { w: 850,  h: 580, comp: "monitors/MonitorPopup.qml" },
     "focustime": { w: 900,  h: 720, comp: "focustime/FocusTimePopup.qml" },
-    "guide":     { w: 1200, h: 750, comp: "guide/GuidePopup.qml" }
+    "guide":     { w: 1200, h: 750, comp: "guide/GuidePopup.qml" },
+    "themes":    { w: 1240, h: 760, comp: "themes/ThemePicker.qml" }
 };
 
 // Centralized registry for all widget dimensions and positional mathematics.

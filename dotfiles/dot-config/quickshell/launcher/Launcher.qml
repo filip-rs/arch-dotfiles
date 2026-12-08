@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Hyprland
+import "../"
 import "../WindowRegistry.js" as LayoutMath
 import "search.js" as Search
 
@@ -242,6 +243,7 @@ PanelWindow {
     function move(d) {
         if (results.length === 0) return;
         selected = Math.max(0, Math.min(results.length - 1, selected + d));
+        listScroll.stop(); // a wheel ease must not carry on past the jump
         list.positionViewAtIndex(selected, ListView.Contain);
     }
 
@@ -381,6 +383,8 @@ PanelWindow {
                 model: launcher.results
                 boundsBehavior: Flickable.StopAtBounds
                 reuseItems: true
+
+                SmoothScroll { id: listScroll; flickable: list }
 
                 delegate: Item {
                     id: row

@@ -715,7 +715,7 @@ Item {
                             RowLayout {
                                 spacing: root.s(10)
                                 Rectangle {
-                                    color: devPillMa.containsMouse ? "#2AFFFFFF" : "#1AFFFFFF"
+                                    color: devPillMa.containsMouse ? Qt.rgba(root.text.r, root.text.g, root.text.b, 0.165) : Qt.rgba(root.text.r, root.text.g, root.text.b, 0.102)
                                     radius: root.s(4)
                                     Layout.preferredHeight: root.s(24)
                                     Layout.preferredWidth: pillContent.width + root.s(20)
@@ -962,7 +962,7 @@ Item {
                     Layout.preferredHeight: root.s(2)
                     Layout.topMargin: root.s(20)
                     Layout.bottomMargin: root.s(20)
-                    color: "#1AFFFFFF"
+                    color: Qt.rgba(root.text.r, root.text.g, root.text.b, 0.102)
                     radius: root.s(1)
 
                     opacity: root.introSeparator
@@ -1451,7 +1451,7 @@ Item {
         property bool isActivePreset: root.eqData && root.eqData.preset === name
         property bool isHovered: hoverMa.containsMouse
 
-        color: isActivePreset ? root.mauve : (isHovered ? root.surface1 : "#BF1E1E2E")
+        color: isActivePreset ? root.mauve : (isHovered ? root.surface1 : Qt.rgba(root.base.r, root.base.g, root.base.b, 0.75))
         scale: isHovered && !isActivePreset ? 1.05 : 1.0
 
         Behavior on color { ColorAnimation { duration: 200 } }

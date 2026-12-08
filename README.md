@@ -78,10 +78,10 @@ with `--dotfiles`: `dot-zshrc` -> `~/.zshrc`, `dot-config/` -> `~/.config/`.
      ```
 
 5. Generate the theme once (colours for every app, GTK/Qt themes, wofi's
-   stylesheet). Afterwards the theme menu (Super + Ctrl + Space) does this:
+   stylesheet). Afterwards the theme picker (Super + Ctrl + T) does this:
 
    ```bash
-   ~/.config/scripts/desktop/theme_apply.sh catppuccin-mocha
+   ~/.config/scripts/desktop/theme_set.sh catppuccin-mocha
    ```
 
 6. Optional: weather and calendar events in the calendar panel and on the bar
@@ -137,10 +137,23 @@ To refresh them, compare against `pacman -Qqen` / `pacman -Qqem`.
 
 ## Theming
 
-`scripts/desktop/theme_apply.sh <theme|wallpaper>` reads one palette (a file
-from `scripts/desktop/themes/`, or colours matugen derives from the wallpaper)
-and writes colours for everything: Hyprland, waybar, swaync, swayosd, wofi,
-wlogout, the terminals, Neovim, hyprlock, plus
+Pick a theme with the Quickshell theme picker (Super + Ctrl + T, or Theme in
+the Super + Ctrl + Space menu): each theme drawn as a mock-up in its own
+colours, with a large preview over the current wallpaper. From a script:
+`scripts/desktop/theme_set.sh <mode>`, where the mode is
+
+- a premade theme from `scripts/desktop/themes/` (16 dark, 3 light: Nord,
+  Gruvbox, Catppuccin, Tokyo Night and more, plus the custom Coolnight,
+  Abyss and Lapis),
+- `match`: the premade theme closest to the wallpaper, picked again whenever
+  the wallpaper changes. Light themes only compete for a clearly bright
+  wallpaper; `themectl.sh match --explain` shows the ranking,
+- `wallpaper` / `wallpaper-light`: Material colours matugen derives from the
+  wallpaper.
+
+`theme_apply.sh` then writes colours for everything: Hyprland, waybar, swaync,
+swayosd, wofi, wlogout, the terminals, Neovim (tokyonight's day style for
+light palettes), hyprlock, plus
 
 - a GTK theme `Palette` (adw-gtk3 recoloured) for GTK3/GTK4/libadwaita apps,
 - an icon theme `Palette` (Adwaita with folders in the accent colour),
@@ -153,7 +166,15 @@ Apps with their own theme setting need it pointed at the palette once per
 machine: Prism Launcher → Settings → Theme "System", OBS → Settings →
 Appearance → "Palette", Kdenlive → Settings → Colour Theme → "Palette".
 Generated files are gitignored. Applying a wallpaper (picker, Super + Ctrl + W)
-re-derives the palette from it through `matugen_apply.sh`.
+re-derives the palette from it: a new match in `match` mode, otherwise
+matugen colours.
+
+The number crunching (wallpaper analysis, matching, folder icons, qt6ct
+config) is a small Go tool, `scripts/desktop/themectl/`. `themectl.sh` builds
+it into `~/.cache/themectl` on first use and after every change, so it needs
+`go` (in `pkglist.txt`) but no build step or network. A theme is one JSON
+file with the keys of the existing ones; `go test ./...` in `themectl/`
+checks every theme file and the matcher.
 
 ## Shell
 

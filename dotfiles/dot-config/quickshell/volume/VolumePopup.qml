@@ -532,8 +532,8 @@ Item {
                                 Layout.preferredHeight: window.s(28)
                                 Layout.preferredWidth: portPillRow.width + window.s(20)
                                 radius: window.s(14)
-                                color: portMa.containsMouse ? "#1affffff" : "#0dffffff"
-                                border.color: portMa.containsMouse ? window.tabColor : "#1affffff"
+                                color: portMa.containsMouse ? Qt.rgba(window.text.r, window.text.g, window.text.b, 0.102) : Qt.rgba(window.text.r, window.text.g, window.text.b, 0.051)
+                                border.color: portMa.containsMouse ? window.tabColor : Qt.rgba(window.text.r, window.text.g, window.text.b, 0.102)
                                 border.width: 1
                                 Behavior on border.color { ColorAnimation { duration: 150 } }
                                 Behavior on color { ColorAnimation { duration: 150 } }
@@ -593,7 +593,7 @@ Item {
 
                                     Rectangle {
                                         anchors.fill: parent; radius: window.s(12)
-                                        color: "#0dffffff"; border.color: "#1affffff"; border.width: 1
+                                        color: Qt.rgba(window.text.r, window.text.g, window.text.b, 0.051); border.color: Qt.rgba(window.text.r, window.text.g, window.text.b, 0.102); border.width: 1
                                         clip: true
 
                                         Rectangle {
@@ -640,8 +640,8 @@ Item {
                     Layout.fillWidth: true
                     Layout.preferredHeight: window.s(54)
                     radius: window.s(14)
-                    color: "#0dffffff" 
-                    border.color: "#1affffff"
+                    color: Qt.rgba(window.text.r, window.text.g, window.text.b, 0.051) 
+                    border.color: Qt.rgba(window.text.r, window.text.g, window.text.b, 0.102)
                     border.width: 1
                     opacity: introHeader
                     transform: Translate { y: window.s(20) * (1.0 - introHeader) }
@@ -725,6 +725,8 @@ Item {
                         clip: true
                         boundsBehavior: Flickable.StopAtBounds
 
+                        SmoothScroll { flickable: contentList }
+
                         // Elegant sliding transitions when models rearrange
                         add: Transition {
                             NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 400; easing.type: Easing.OutQuint }
@@ -778,8 +780,8 @@ Item {
                             
                             property bool isHovered: cardMa.containsMouse && !isActiveNode
 
-                            color: isActiveNode ? window.tabColor : (isHovered ? "#0affffff" : "#05ffffff")
-                            border.color: isActiveNode ? window.tabColor : "#1affffff"
+                            color: isActiveNode ? window.tabColor : (isHovered ? Qt.rgba(window.text.r, window.text.g, window.text.b, 0.039) : Qt.rgba(window.text.r, window.text.g, window.text.b, 0.020))
+                            border.color: isActiveNode ? window.tabColor : Qt.rgba(window.text.r, window.text.g, window.text.b, 0.102)
                             border.width: isActiveNode ? 2 : 1
                             Behavior on border.color { ColorAnimation { duration: 300 } }
                             Behavior on color { ColorAnimation { duration: 300 } }
@@ -852,7 +854,7 @@ Item {
 
                                     Rectangle {
                                         Layout.preferredWidth: window.s(32); Layout.preferredHeight: window.s(32); radius: window.s(16)
-                                        color: muteMa.containsMouse ? "#1affffff" : "transparent"
+                                        color: muteMa.containsMouse ? Qt.rgba(window.text.r, window.text.g, window.text.b, 0.102) : "transparent"
                                         border.color: muteMa.containsMouse ? (model.mute ? window.overlay0 : window.tabColor) : "transparent"
                                         Behavior on color { ColorAnimation { duration: 150 } }
 
@@ -902,7 +904,7 @@ Item {
 
                                         Rectangle {
                                             anchors.fill: parent; radius: window.s(7)
-                                            color: "#0dffffff"; border.color: "#1affffff"; border.width: 1
+                                            color: Qt.rgba(window.text.r, window.text.g, window.text.b, 0.051); border.color: Qt.rgba(window.text.r, window.text.g, window.text.b, 0.102); border.width: 1
                                             clip: true
 
                                             Rectangle {

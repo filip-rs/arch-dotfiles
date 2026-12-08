@@ -20,8 +20,11 @@ return {
       }
     end
 
+    -- Light palettes (theme_apply.sh writes variant = "light") need tokyonight's
+    -- "day" style: "night" syntax colours are pastels made for a dark background
+    -- and wash out on a light one. tokyonight sets 'background' to match.
     require("tokyonight").setup({
-      style = "night",
+      style = tc.variant == "light" and "day" or "night",
       transparent = transparent,
       styles = {
         sidebars = transparent and "transparent" or "dark",

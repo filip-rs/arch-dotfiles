@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
 # theme_apply.sh – Unified theme engine for dotfiles
-# Usage: theme_apply.sh <theme-name|wallpaper> [--no-reload]
+# Usage: theme_apply.sh <theme-name|wallpaper|wallpaper-light> [--no-reload] [--as match]
 #
 # Reads a theme JSON and generates per-app color configs.
 # In wallpaper mode, reads the matugen-generated qs_colors.json.
 # In manual mode, copies a theme file from ~/.config/scripts/desktop/themes/.
+# --as match records that auto-match chose the theme, so the next wallpaper
+# change matches again instead of keeping this theme.
+#
+# To change the theme, call theme_set.sh: it also runs matugen / auto-match.
 
 set -euo pipefail
 
@@ -12,17 +16,29 @@ source "$HOME/.config/scripts/lib/compositor.sh"
 THEME_DIR="$HOME/.config/scripts/desktop/themes"
 QS_JSON="$HOME/.config/quickshell/qs_colors.json"
 STATE_FILE="$HOME/.cache/current_theme"
+MATCH_FILE="$HOME/.cache/current_theme_match"
+# Go helper for the colour maths and file edits (builds itself on first use)
+THEMECTL="$HOME/.config/scripts/desktop/themectl.sh"
 
-mode="${1:-}"
-skip_reload="${2:-}"
+mode=""
+skip_reload=""
+state_as=""
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --no-reload) skip_reload="--no-reload"; shift ;;
+        --as)        state_as="${2:-}"; shift 2 ;;
+        *)           mode="$1"; shift ;;
+    esac
+done
 
 if [ -z "$mode" ]; then
-    echo "Usage: theme_apply.sh <theme-name|wallpaper> [--no-reload]"
+    echo "Usage: theme_apply.sh <theme-name|wallpaper|wallpaper-light> [--no-reload] [--as match]"
     echo "Available themes:"
     for f in "$THEME_DIR"/*.json; do
         [ -f "$f" ] && basename "$f" .json
     done
     echo "wallpaper"
+    echo "wallpaper-light"
     exit 1
 fi
 
@@ -30,25 +46,22 @@ fi
 # 1. Determine theme source
 # ═══════════════════════════════════════════════════════════════════
 if [ "$mode" = "wallpaper" ] || [ "$mode" = "wallpaper-light" ]; then
-    # Flatten matugen v4.0 nested JSON if needed
-    python3 - "$QS_JSON" << 'PYEOF'
-import json, sys
-def flat(o):
-    if isinstance(o, dict):
-        if "color" in o and isinstance(o["color"], str): return o["color"]
-        return {k: flat(v) for k, v in o.items()}
-    return o
-p = sys.argv[1]
-try:
-    d = json.load(open(p)); json.dump(flat(d), open(p, "w"), indent=2)
-except Exception:
-    pass
-PYEOF
+    # Flatten matugen v4.0 nested JSON if needed (leaves a flat file alone)
+    bash "$THEMECTL" flatten "$QS_JSON" || echo "theme_apply.sh: could not flatten $QS_JSON" >&2
     echo "$mode" > "$STATE_FILE"
+    theme_label="Wallpaper ($([ "$mode" = wallpaper-light ] && echo light || echo dark))"
 elif [ -f "$THEME_DIR/${mode}.json" ]; then
     mkdir -p "$(dirname "$QS_JSON")"
     cp "$THEME_DIR/${mode}.json" "$QS_JSON"
-    echo "$mode" > "$STATE_FILE"
+    theme_label=$(jq -r '._meta.name // empty' "$QS_JSON" 2> /dev/null)
+    theme_label=${theme_label:-$mode}
+    if [ "$state_as" = "match" ]; then
+        echo "match" > "$STATE_FILE"
+        echo "$mode" > "$MATCH_FILE"
+        theme_label="Auto match: $theme_label"
+    else
+        echo "$mode" > "$STATE_FILE"
+    fi
 else
     echo "Error: Unknown theme '$mode'"
     exit 1
@@ -316,7 +329,8 @@ fi
 #     (running GTK apps pick it up through the settings flip in section 10)
 # ═══════════════════════════════════════════════════════════════════
 if [ -d /usr/share/icons/Adwaita/scalable/places ]; then
-    python3 "$HOME/.config/scripts/desktop/folder_icons.py" "$ACCENT" "$HOME/.local/share/icons/Palette"
+    bash "$THEMECTL" folder-icons "$ACCENT" "$HOME/.local/share/icons/Palette" ||
+        echo "theme_apply.sh: folder icons not updated" >&2
 else
     echo "theme_apply.sh: Adwaita icons not found, skipping folder icons" >&2
 fi
@@ -354,25 +368,9 @@ EOF
 # the qt6ct app
 GTK_FONT=$(gsettings get org.gnome.desktop.interface font-name 2>/dev/null | tr -d "'")
 GTK_MONO=$(gsettings get org.gnome.desktop.interface monospace-font-name 2>/dev/null | tr -d "'")
-python3 - "$QT6CT_DIR/qt6ct.conf" "$QT6CT_DIR/colors/Palette.conf" "${GTK_FONT:-Cantarell 11}" "${GTK_MONO:-Monospace 10}" << 'PYEOF'
-import configparser, sys
-path, scheme, font, mono = sys.argv[1:5]
-def qfont(spec):  # "Family Name 11" -> QFont::toString() as qt6ct stores it
-    family, _, size = spec.rpartition(" ")
-    return f'"{family},{size},-1,5,400,0,0,0,0,0,0,0,0,0,0,1"'
-c = configparser.ConfigParser(interpolation=None)
-c.optionxform = str
-c.read(path)
-for section in ("Appearance", "Fonts"):
-    if not c.has_section(section):
-        c.add_section(section)
-c["Appearance"].update({"color_scheme_path": scheme, "custom_palette": "true",
-                        "icon_theme": "Palette", "style": "Fusion",
-                        "standard_dialogs": "xdgdesktopportal"})
-c["Fonts"].update({"general": qfont(font), "fixed": qfont(mono)})
-with open(path, "w") as f:
-    c.write(f, space_around_delimiters=False)
-PYEOF
+bash "$THEMECTL" qt6ct "$QT6CT_DIR/qt6ct.conf" "$QT6CT_DIR/colors/Palette.conf" \
+    "${GTK_FONT:-Cantarell 11}" "${GTK_MONO:-Monospace 10}" ||
+    echo "theme_apply.sh: qt6ct.conf not updated" >&2
 
 kde() { local h="${1#\#}"; printf '%d,%d,%d' "0x${h:0:2}" "0x${h:2:2}" "0x${h:4:2}"; }
 kde_set() { # $1 section, $2 background, $3 alternate background, $4 text
@@ -572,10 +570,14 @@ EOF
 # ═══════════════════════════════════════════════════════════════════
 # 9. Neovim colors (lua table)
 # ═══════════════════════════════════════════════════════════════════
+# variant: light palettes switch tokyonight to its "day" syntax colours, which
+# are made for a light background (colorscheme.lua)
+NVIM_VARIANT=dark; [ "$ADW" = "adw-gtk3" ] && NVIM_VARIANT=light
 mkdir -p "$HOME/.config/nvim/lua/filip"
 cat > "$HOME/.config/nvim/lua/filip/theme_colors.lua" << EOF
 -- Auto-generated by theme_apply.sh
 return {
+    variant = "${NVIM_VARIANT}",
     bg = "${BASE}",
     bg_dark = "${MANTLE}",
     bg_highlight = "${SURFACE1}",
@@ -644,5 +646,5 @@ if [ "$skip_reload" != "--no-reload" ]; then
     gsettings set org.gnome.desktop.interface gtk-theme 'Palette' 2>/dev/null || true
     gsettings set org.gnome.desktop.interface icon-theme 'Palette' 2>/dev/null || true
 
-    notify-send -a "Theme" "Theme Applied" "$(cat "$STATE_FILE" 2>/dev/null || echo "$mode")" 2>/dev/null || true
+    notify-send -a "Theme" "Theme Applied" "$theme_label" 2>/dev/null || true
 fi

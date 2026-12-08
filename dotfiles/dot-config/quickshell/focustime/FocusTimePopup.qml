@@ -1020,8 +1020,10 @@ Item {
                                     
                                     move: Transition { NumberAnimation { properties: "x,y"; duration: 400; easing.type: Easing.OutQuint } }
                                     
+                                    SmoothScroll { id: appListScroll; flickable: appList }
+
                                     ScrollBar.vertical: ScrollBar {
-                                        active: appList.moving || appList.movingVertically
+                                        active: appList.moving || appList.movingVertically || appListScroll.active
                                         width: window.s(4)
                                         policy: ScrollBar.AsNeeded
                                         contentItem: Rectangle { implicitWidth: window.s(4); radius: window.s(2); color: window.surface2 }
@@ -1422,8 +1424,10 @@ Item {
                                 
                                 move: Transition { NumberAnimation { properties: "x,y"; duration: 400; easing.type: Easing.OutQuint } }
                                 
+                                SmoothScroll { id: weekAppListScroll; flickable: weekAppList }
+
                                 ScrollBar.vertical: ScrollBar {
-                                    active: weekAppList.moving || weekAppList.movingVertically
+                                    active: weekAppList.moving || weekAppList.movingVertically || weekAppListScroll.active
                                     width: window.s(4)
                                     policy: ScrollBar.AsNeeded
                                     contentItem: Rectangle { implicitWidth: window.s(4); radius: window.s(2); color: window.surface2 }
