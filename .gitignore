@@ -4,6 +4,7 @@ dotfiles/dot-config/hypr/host.lua
 dotfiles/dot-config/quickshell/guide/previews/
 
 .env
+__pycache__/
 
 # Generated theme files (written by theme_apply.sh at runtime)
 dotfiles/dot-config/quickshell/qs_colors.json
