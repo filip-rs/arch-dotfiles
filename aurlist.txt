@@ -6,6 +6,7 @@ bemoji-git
 fzf-tab-git
 hyprcaffeine
 hyprwatch
+hyprwhspr
 librepods
 mullvad-vpn-bin
 nautilus-code

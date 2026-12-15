@@ -205,7 +205,6 @@ hyperfine
 jdk8-openjdk
 libgusb
 luarocks
-mariadb
 mold
 namcap
 nasm
@@ -215,7 +214,6 @@ neovim
 npm
 opencode
 openocd
-pandoc-cli
 pax-utils
 perf
 picocom
