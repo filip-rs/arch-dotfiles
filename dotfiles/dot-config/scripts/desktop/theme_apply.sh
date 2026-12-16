@@ -208,6 +208,27 @@ cat > "$HOME/.config/swayosd/colors.css" << EOF
 @define-color osd_accent ${ACCENT};
 EOF
 
+# hyprwhspr's dictation overlay, styled like SwayOSD above. Only #rrggbb(aa)
+# values parse, so alpha goes in the hex (eb = 0.92, 99 = 0.6). It re-reads
+# this file while it's showing. The radius line is for the restyled overlay in
+# ~/.config/hyprwhspr/osd-style. Laptop-only: skipped where hyprwhspr isn't set up.
+if [ -d "$HOME/.config/hyprwhspr" ]; then
+    mkdir -p "$HOME/.config/hyprwhspr/theme"
+    cat > "$HOME/.config/hyprwhspr/theme/mic-osd.css" << EOF
+@define-color background-color ${BASE}eb;
+@define-color border-color ${BORDER}99;
+@define-color bar-color-left ${ACCENT};
+@define-color bar-color-right ${ACCENT_BRIGHT};
+@define-color text-color ${SUBTEXT0};
+@define-color recording-dot ${RED};
+@define-color paused-dot ${YELLOW};
+@define-color processing-dot ${ACCENT};
+@define-color error-dot ${RED};
+@define-color success-dot ${GREEN};
+/* radius: ${RAD_L} */
+EOF
+fi
+
 cat > "$HOME/.config/wlogout/colors.css" << EOF
 @define-color bg_base ${BASE};
 @define-color selection ${SELECTION};

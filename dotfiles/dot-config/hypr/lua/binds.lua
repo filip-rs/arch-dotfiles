@@ -132,6 +132,10 @@ hl.bind(
 	d("Tools: AFK lecture capture")
 )
 hl.bind(mod .. " + CTRL + L", hl.dsp.exec_cmd("~/.local/bin/login-bind type school"), d("Tools: Type school login"))
+-- Dictation. hyprwhspr reads this chord straight from the keyboard (evdev), so
+-- the bind does nothing itself: it only swallows the keypress. Unbound, the
+-- focused app gets it as Alt+D (delete word in shells and Claude Code).
+hl.bind(mod .. " + ALT + D", hl.dsp.no_op(), d("Tools: Dictate (hyprwhspr)"))
 hl.bind(
 	mod .. " + CTRL + SHIFT + I",
 	hl.dsp.exec_cmd("/home/filip/Programming/Bash/mullvad-location-switcher/mullvad-switch.sh next"),

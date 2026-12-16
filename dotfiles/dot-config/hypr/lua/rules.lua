@@ -43,6 +43,16 @@ hl.window_rule({
     size   = { "monitor_w*0.5", "monitor_h*0.5" },
 })
 
+-- "Hey Pi" voice prompts (~/.local/bin/hey-pi): pi in its own tmux session,
+-- floating in the middle. Super + V tiles it.
+hl.window_rule({
+    name   = "hey-pi",
+    match  = { class = "hey-pi" },
+    float  = true,
+    center = true,
+    size   = { "monitor_w*0.6", "monitor_h*0.65" },
+})
+
 hl.window_rule({
     name   = "badlion",
     match  = { class = "BadlionClient" },

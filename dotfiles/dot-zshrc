@@ -197,6 +197,18 @@ mousews() {
 	fi
 }
 
+# Toggle Steam offline mode
+steamoffline() {
+	local f=~/.local/share/Steam/config/loginusers.vdf v=1
+	if pgrep -x steam >/dev/null; then
+		echo "steamoffline: close Steam first (it rewrites this on exit)" >&2
+		return 1
+	fi
+	grep -qE '"WantsOfflineMode"\s+"1"' $f && v=0
+	sed -i -E "s/(\"(WantsOfflineMode|SkipOfflineModeWarning)\"\s+)\"[01]\"/\1\"$v\"/" $f &&
+		echo "steam offline mode: ${${v/1/on}/0/off}"
+}
+
 # quick commit and push
 gacp() {
     git add .
@@ -397,3 +409,6 @@ case ":$PATH:" in
   *) export PATH="$PATH":'/home/filip/.photon/bin' ;;
 esac
 # <<< Photon CLI <<<
+
+# Unity CLI
+case ":${PATH}:" in *:"$HOME/.local/bin":*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
